@@ -909,6 +909,7 @@
       transition: background 0.2s;
     }
     .dl-btn-primary:hover { background: #2ea043; }
+    .dl-btn-primary svg { width: 16px; height: 16px; flex-shrink: 0; }
     .dl-btn-disabled {
       display: inline-flex;
       align-items: center;
@@ -1995,7 +1996,7 @@
       <button class="tab-btn" id="tab-btn-architecture" onclick="switchTab('architecture')">Architecture</button>
       <button class="tab-btn" id="tab-btn-ethos" onclick="switchTab('ethos')">Ethos</button>
       <button class="tab-btn" id="tab-btn-prototype" onclick="switchTab('prototype')">Interactive sandbox</button>
-      <button class="tab-btn" id="tab-btn-interface" onclick="switchTab('interface')">On-device interface</button>
+      <button class="tab-btn" id="tab-btn-interface" onclick="switchTab('interface')">Download PRISMA™</button>
     </div>
   </div>
 
@@ -2088,7 +2089,7 @@
           <p class="gallery-subtitle" id="gallerySubtitle"></p>
         </div>
         <div class="gallery-toolbar">
-          <div class="gallery-pill-group" role="tablist" aria-label="Device">
+          <div class="gallery-pill-group" id="galDevGroup" role="tablist" aria-label="Device">
             <button type="button" class="gallery-pill active" id="galDevDesktop" onclick="setGalleryDevice('desktop')">Computer</button>
             <button type="button" class="gallery-pill" id="galDevMobile" onclick="setGalleryDevice('mobile')">Mobile</button>
           </div>
@@ -2252,6 +2253,7 @@
       atomHeart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10.2" ry="4.5" transform="rotate(38 12 12)"/><ellipse cx="12" cy="12" rx="10.2" ry="4.5" transform="rotate(-38 12 12)"/><path d="M 10.7,6.8 C 11.5,5.1 13.3,5.5 12.8,7.2 C 12.5,8.2 12.1,9.2 12,10.2"/><path d="M 12,14.9 C 12,14.9 9.1,13.1 9.1,11.2 C 9.1,10.0 10.1,9.1 11.2,9.6 C 11.6,9.8 12,10.3 12,10.3 C 12,10.3 12.4,9.8 12.8,9.6 C 13.9,9.1 14.9,10.0 14.9,11.2 C 14.9,13.1 12,14.9 12,14.9 Z"/></svg>`,
       sliders: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><line x1="2.5" y1="6" x2="7.8" y2="6"/><line x1="12.2" y1="6" x2="21.5" y2="6"/><circle cx="10" cy="6" r="2.2"/><line x1="2.5" y1="12" x2="13.8" y2="12"/><line x1="18.2" y1="12" x2="21.5" y2="12"/><circle cx="16" cy="12" r="2.2"/><line x1="2.5" y1="18" x2="5.8" y2="18"/><line x1="10.2" y1="18" x2="21.5" y2="18"/><circle cx="8" cy="18" r="2.2"/></svg>`,
       camera: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6.8" width="20" height="12.8" rx="2.2"/><path d="M 8.2,6.8 L 9.6,4.2 H 14.4 L 15.8,6.8"/><path d="M 4.5,6.8 V 5.3 H 6.6 V 6.8"/><circle cx="12" cy="13.2" r="4.1"/><circle cx="12" cy="13.2" r="2.2"/><circle cx="18.5" cy="9.6" r="0.7" fill="currentColor"/></svg>`,
+      download: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11.5"/><polyline points="7.5 10.5 12 15 16.5 10.5"/><path d="M4 17.5v1.5a1.5 1.5 0 0 0 1.5 1.5h13a1.5 1.5 0 0 0 1.5-1.5v-1.5"/></svg>`,
       fileDoc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.8H6.5A1.8 1.8 0 0 0 4.7 4.6v14.8a1.8 1.8 0 0 0 1.8 1.8h11a1.8 1.8 0 0 0 1.8-1.8V8.1L14 2.8z"/><polyline points="14 2.8 14 8.2 19.3 8.2"/><line x1="8.2" y1="12.5" x2="15.8" y2="12.5"/><line x1="8.2" y1="16" x2="13.8" y2="16"/></svg>`,
       devices: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 14.3H3.6A1.6 1.6 0 0 1 2 12.7V6.1A1.6 1.6 0 0 1 3.6 4.5h11.3a1.6 1.6 0 0 1 1.6 1.6v1.4"/><line x1="1" y1="17.2" x2="12.5" y2="17.2"/><rect x="14.2" y="7.8" width="7.8" height="12.2" rx="1.6"/><line x1="17.3" y1="17.6" x2="18.9" y2="17.6"/></svg>`,
       cloudOff: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 17.5H6.5a4.5 4.5 0 0 1-.8-8.9 6 6 0 0 1 11.6-1.4 4 4 0 0 1 1.2 7.8"/><line x1="3.5" y1="20.5" x2="20.5" y2="3.5"/></svg>`,
@@ -2464,15 +2466,15 @@
       </div>`
     };
 
-    const IS_BETA_LIVE = false;
-    const GUMROAD_URL = "#REEMPLAZAR-CON-URL-GUMROAD";
+    const IS_BETA_LIVE = true;
+    const GUMROAD_URL = "https://aulaviva.gumroad.com/l/prisma";
 
     const CONTENT = {
       en: {
         pageTitle: "Aula Viva® | PRISMA™ — Offline Local AI Learning Analytics",
         heading: `${kheperSvg("hdrEn", "kheper-svg kheper-hdr")}<span>Aula Viva<span class="reg">®</span></span>`,
         descriptor: "PRISMA™ — Multidimensional illumination of human learning assisted by local AI",
-        tabs: { vision: "Vision", architecture: "Architecture", ethos: "Ethos", prototype: "Interactive sandbox", interface: "How PRISMA™ works" },
+        tabs: { vision: "Vision", architecture: "Architecture", ethos: "Ethos", prototype: "Interactive sandbox", interface: "Download PRISMA™" },
         lblState: "Educability condition:",
         exitFocus: "← Back to menu",
         enterFocus: "⤢ Back to visualization",
@@ -2499,7 +2501,7 @@
           <h2>${hIcon('building')}<span>Offline-first Edge-AI infrastructure</span></h2>
           <p>Mainstream educational technologies rely on cloud subscriptions, recurring API fees, energy-intensive data centers, and centralized databases that harvest sensitive student records. PRISMA is engineered with an uncompromising local-first architecture:</p>
           <ul class="icon-list">
-            <li>${liIcon('cloudOff')}<strong>Air-gapped inferences &amp; local adaptability:</strong> Powered by lightweight Small Language Models (SLMs: 2B to 9B parameters at 4-bit quantization — 2B on mobile, 4B and 9B on desktop) running entirely on-device via open local runtimes (such as Ollama, llama.cpp, or PocketPal), PRISMA bridges the connectivity divide, eliminates cloud water and electricity footprints, and allows communities to adapt the open-source prompt and ℝ⁸ developmental anchors to their local cultural and curricular context.</li>
+            <li>${liIcon('cloudOff')}<strong>Air-gapped inferences &amp; local adaptability:</strong> Powered by lightweight Small Language Models (SLMs: 4B and 9B parameters at 4-bit quantization — 4B on standard laptops and capable mobile devices, 9B on 16 GB+ RAM computers) running entirely on-device via open local runtimes (such as Ollama and llama.cpp), PRISMA bridges the connectivity divide, eliminates cloud water and electricity footprints, and allows communities to adapt the open-source prompt and ℝ⁸ developmental anchors to their local cultural and curricular context.</li>
             <li>${liIcon('zeroCost')}<strong>Zero recurring API cost:</strong> Eliminates SaaS operational expenses and per-token fees, democratizing advanced qualitative analytics for resource-constrained community schools.</li>
             <li>${liIcon('shieldCheck')}<strong>Absolute child data sovereignty:</strong> Observations, student IDs, and developmental evaluations never cross an internet connection or touch corporate cloud servers. Data stays permanently inside the school.</li>
             <li>${liIcon('logCurve')}<strong>Logarithmic decibel calibration:</strong> The human mind naturally works by proportions, not linear increments—we sense the world logarithmically! People intuitively know that going from 1 to 2 is a far bigger leap than going from 10 to 11; in reality, doubling from 1 to 2 is equivalent to jumping from 10 to 20. Traditional grading scales (0–10 or 0–100) distort learning by treating +10 points the same anywhere on the scale. PRISMA™ expresses transformations in decibels (dB) relative to each learner’s own baseline: in decibels, every time prior capability doubles, +6 dB is added. In this way, authentic proportional growth is measured and illustrated rather than adding arbitrary points.</li>
@@ -2565,18 +2567,13 @@
             <p style="margin-bottom:10px; font-size:0.88rem;">Built to protect teacher well-being and free up time from administrative overload: capture brief classroom observations, visualize ℝ⁸ growth, and prepare editable <strong>Official Report</strong> drafts (Word / .docx) aligned with SEP/NEM, IB, CCH, Cambridge, or custom institutional criteria—all 100% offline with an automatic installer tailored to your computer's RAM (EN/ES).</p>
             <div class="dl-actions">
               ${IS_BETA_LIVE
-                ? `<a class="dl-btn-primary" href="${GUMROAD_URL}" target="_blank" rel="noopener noreferrer">Download PRISMA™</a>`
+                ? `<a class="dl-btn-primary" href="${GUMROAD_URL}" target="_blank" rel="noopener noreferrer">${ICONS.download}<span>Download PRISMA™ (Public Beta)</span></a>`
                 : `<span class="dl-btn-disabled">Public Beta download opening soon</span>`
               }
               <a class="dl-btn-secondary" href="start.html">Step-by-step setup guide</a>
               <button type="button" class="dl-btn-secondary" onclick="openQrModal()">↗ Share / QR</button>
             </div>
             <div class="dl-tier-grid">
-              <div class="dl-tier-card">
-                <span class="dl-tier-badge">Mobile · iOS &amp; Android</span>
-                <strong>PRISMA 2B · Recommended for phones &amp; tablets</strong>
-                PRISMA-Core · Qwen3.5-2B (~1.27 GB). Runs directly on mobile devices without cloud servers.
-              </div>
               <div class="dl-tier-card">
                 <span class="dl-tier-badge">Computer · Standard</span>
                 <strong>PRISMA 4B · Recommended for under 16 GB RAM</strong>
@@ -2587,17 +2584,18 @@
                 <strong>PRISMA 9B · Recommended for 16 GB RAM or more</strong>
                 PRISMA-Core · Qwen3.5-9B (~5.63 GB). Deeper interpretive nuance and expanded multilingual note support.
               </div>
+              <div class="dl-tier-card">
+                <span class="dl-tier-badge">Mobile &amp; Tablet · Coming soon</span>
+                <strong>PRISMA™ Mobile · Native Offline App (iOS &amp; Android)</strong>
+                Runs PRISMA-Core 4B (~2.71 GB) on ≥8 GB RAM devices (Autonomous Mode) or offline Satellite Mode (&lt;8 GB RAM)—zero cloud or intermediate apps.
+              </div>
             </div>
             <p class="dl-footnote">Free for personal use (educators and learners), with optional voluntary contribution. Looking for school-wide annual licensing (batch Official Reports, multi-cycle archive &amp; air-gapped deployment) or our Educational Equity Program? Contact <a href="mailto:prisma@aulaviva.lat">prisma@aulaviva.lat</a></p>
           </div>
           <div class="visor-explainer-box">
-            <p><strong>PRISMA™ Mobile &amp; PRISMA™ Visor (100% offline):</strong> ${IS_BETA_LIVE
-              ? `We are developing the unified native iOS and Android app so PRISMA-Core 2B runs directly on your phone with no intermediate apps. In the meantime, <strong>PRISMA™ Visor</strong> is a mobile viewer that works right in your phone's browser even in airplane mode: today you can already analyze your classroom note with PRISMA-Core 2B on your phone using PocketPal AI and paste the result into the viewer (via <em>Enter JSON</em>) to get the ℝ⁸ vector map and educability safeguard—or run the demo right now with María's interactive case.`
-              : `We are developing the unified native iOS and Android app so PRISMA-Core 2B runs directly on your phone with no intermediate apps. Direct mobile analysis with PRISMA-Core 2B (PocketPal AI) is coming soon. In the meantime, <strong>PRISMA™ Visor</strong> works right in your phone's browser even in airplane mode: today you can paste any PRISMA™ JSON output (via <em>Enter JSON</em>) or explore María's interactive demo right now.`
-            }</p>
+            <p><strong>PRISMA™ Mobile (Coming soon · iOS &amp; Android):</strong> Our unified native app for phones and tablets is in final testing—running PRISMA-Core 4B directly on-device via llama.cpp (Autonomous Mode on ≥8 GB RAM and offline Satellite Mode on &lt;8 GB RAM), with 1:1 bidirectional JSON sync with desktop and editable Official Reports (.pdf / .txt).</p>
             <div class="dl-actions">
-              <a class="dl-btn-primary" href="visor.html">Open PRISMA™ Visor (Mobile Offline) →</a>
-              <a class="dl-btn-secondary" href="start.html#mobile">PRISMA™ Mobile →</a>
+              <a class="dl-btn-secondary" href="start.html#mobile">See PRISMA™ Mobile roadmap →</a>
             </div>
           </div>
         `,
@@ -2609,7 +2607,7 @@
         pageTitle: "Aula Viva® | PRISMA™ — Analítica Educativa con IA Local",
         heading: `${kheperSvg("hdrEs", "kheper-svg kheper-hdr")}<span>Aula Viva<span class="reg">®</span></span>`,
         descriptor: "PRISMA™ — Iluminación multidimensional del aprendizaje humano asistida por IA local",
-        tabs: { vision: "Visión", architecture: "Arquitectura", ethos: "Ethos", prototype: "Sandbox interactivo", interface: "Cómo funciona PRISMA™" },
+        tabs: { vision: "Visión", architecture: "Arquitectura", ethos: "Ethos", prototype: "Sandbox interactivo", interface: "Descargar PRISMA™" },
         lblState: "Condición de educabilidad:",
         exitFocus: "← Volver al menú",
         enterFocus: "⤢ Volver a la visualización",
@@ -2636,7 +2634,7 @@
           <h2>${hIcon('building')}<span>Arquitectura de IA local (100% aislada)</span></h2>
           <p>Las aplicaciones educativas comerciales imponen suscripciones en la nube, costos recurrentes por consulta, centros de datos de alto consumo energético y servidores centralizados que recolectan información sensible del alumnado. PRISMA está diseñado bajo una arquitectura local estricta:</p>
           <ul class="icon-list">
-            <li>${liIcon('cloudOff')}<strong>Inferencias aisladas (<em>air-gapped</em>) y adaptación local:</strong> Impulsado por modelos de lenguaje pequeños (SLM: 2B a 9B parámetros cuantizados a 4 bits — 2B en móvil, 4B y 9B en computadora) ejecutados enteramente en el equipo local mediante entornos abiertos (como Ollama, llama.cpp o PocketPal), PRISMA cierra la brecha de conectividad, elimina el gasto hídrico y eléctrico de la nube y permite que cada comunidad adapte el motor abierto y los anclajes formativos en ℝ⁸ a su propio contexto cultural y curricular.</li>
+            <li>${liIcon('cloudOff')}<strong>Inferencias aisladas (<em>air-gapped</em>) y adaptación local:</strong> Impulsado por modelos de lenguaje pequeños (SLM: 4B y 9B parámetros cuantizados a 4 bits — 4B en laptops estándar y dispositivos móviles compatibles, 9B en computadoras con 16 GB+ RAM) ejecutados enteramente en el equipo local mediante entornos abiertos (como Ollama y llama.cpp), PRISMA cierra la brecha de conectividad, elimina el gasto hídrico y eléctrico de la nube y permite que cada comunidad adapte el motor abierto y los anclajes formativos en ℝ⁸ a su propio contexto cultural y curricular.</li>
             <li>${liIcon('zeroCost')}<strong>Cero costo operativo de API:</strong> Elimina pagos de suscripción SaaS o cobros por consulta, democratizando la analítica cualitativa para escuelas comunitarias y entornos de recursos limitados.</li>
             <li>${liIcon('shieldCheck')}<strong>Soberanía absoluta de datos del menor:</strong> Las observaciones, identificadores y evaluaciones formativas jamás cruzan una conexión a internet ni tocan servidores corporativos. Los datos permanecen permanentemente en el aula.</li>
             <li>${liIcon('logCurve')}<strong>Calibración logarítmica en decibeles:</strong> La mente humana funciona naturalmente por proporciones, no por incrementos lineales: ¡sentimos de forma logarítmica! Las personas sabemos en forma intuitiva que pasar de 1 a 2 es un salto mucho mayor que pasar de 10 a 11; en realidad, duplicar de 1 a 2 equivale a saltar de 10 a 20. Las escalas escolares tradicionales (0–10 o 0–100) distorsionan el aprendizaje porque tratan +10 puntos exactamente igual en cualquier posición dentro de la escala. PRISMA™ expresa las transformaciones en decibeles (dB) respecto a la propia línea base de cada estudiante: en decibeles, cada vez que se duplica la capacidad previa, se suman +6 dB. De esta forma se mide y se ilustra la relación en crecimiento proporcional real en vez de sumar puntos arbitrarios.</li>
@@ -2702,18 +2700,13 @@
             <p style="margin-bottom:10px; font-size:0.88rem;">Diseñado para cuidar el bienestar docente y aliviar la carga administrativa: registra breves observaciones en el aula, visualiza el crecimiento en ℝ⁸ y prepara borradores editables de <strong>Reportes Oficiales</strong> (Word / .docx) alineados a SEP/NEM, IB, CCH, Cambridge o criterios institucionales propios — todo 100 % sin conexión y con un instalador automático ajustado a la RAM de tu equipo (ES/EN).</p>
             <div class="dl-actions">
               ${IS_BETA_LIVE
-                ? `<a class="dl-btn-primary" href="${GUMROAD_URL}" target="_blank" rel="noopener noreferrer">Descargar PRISMA™</a>`
+                ? `<a class="dl-btn-primary" href="${GUMROAD_URL}" target="_blank" rel="noopener noreferrer">${ICONS.download}<span>Descargar PRISMA™ (Public Beta)</span></a>`
                 : `<span class="dl-btn-disabled">Descarga de Public Beta disponible próximamente</span>`
               }
               <a class="dl-btn-secondary" href="start.html">Guía de instalación paso a paso</a>
               <button type="button" class="dl-btn-secondary" onclick="openQrModal()">↗ Compartir / QR</button>
             </div>
             <div class="dl-tier-grid">
-              <div class="dl-tier-card">
-                <span class="dl-tier-badge">Celular · iOS y Android</span>
-                <strong>PRISMA 2B · Recomendado para teléfonos y tabletas</strong>
-                PRISMA-Core · Qwen3.5-2B (~1.27 GB). Corre directamente en dispositivos móviles sin servidores en la nube.
-              </div>
               <div class="dl-tier-card">
                 <span class="dl-tier-badge">Computadora · Estándar</span>
                 <strong>PRISMA 4B · Recomendado para menos de 16 GB RAM</strong>
@@ -2724,17 +2717,18 @@
                 <strong>PRISMA 9B · Recomendado para 16 GB RAM o más</strong>
                 PRISMA-Core · Qwen3.5-9B (~5.63 GB). Mayor profundidad analítica y cobertura multilingüe ampliada.
               </div>
+              <div class="dl-tier-card">
+                <span class="dl-tier-badge">Celular y tableta · Próximamente</span>
+                <strong>PRISMA™ Mobile · App nativa offline (iOS y Android)</strong>
+                Corre PRISMA-Core 4B (~2.71 GB) en equipos con ≥8 GB RAM (Modo Autónomo) o en Modo Satélite offline (&lt;8 GB RAM), sin nube ni apps intermedias.
+              </div>
             </div>
             <p class="dl-footnote">Gratuito para uso personal (docentes y estudiantes), con aportación voluntaria opcional. ¿Buscas licencia institucional anual por plantel (Reportes Oficiales por lote, archivo multi-ciclo y despliegue 100 % sin internet) o nuestro Programa de Equidad Educativa? Escribe a <a href="mailto:prisma@aulaviva.lat">prisma@aulaviva.lat</a></p>
           </div>
           <div class="visor-explainer-box">
-            <p><strong>PRISMA™ Mobile y PRISMA™ Visor (100 % sin conexión):</strong> ${IS_BETA_LIVE
-              ? `Estamos desarrollando la app nativa unificada para iOS y Android para que PRISMA-Core 2B corra directo en tu teléfono sin apps intermedias. Mientras llega, <strong>PRISMA™ Visor</strong> es un visor móvil que funciona en el navegador de tu celular incluso en modo avión: hoy ya puedes hacer el análisis de tu nota docente con PRISMA-Core 2B en tu teléfono usando PocketPal AI y pegar el resultado en el visor (en el botón de <em>Ingresar JSON</em>) para obtener el mapa vectorial en ℝ⁸ y el semáforo de educabilidad —o correr la demo ahora mismo con el caso interactivo de María.`
-              : `Estamos desarrollando la app nativa unificada para iOS y Android para que PRISMA-Core 2B corra directo en tu teléfono sin apps intermedias. Análisis móvil directo con PRISMA-Core 2B (PocketPal AI): próximamente. Mientras tanto, <strong>PRISMA™ Visor</strong> funciona en el navegador de tu celular incluso en modo avión: hoy ya puedes pegar cualquier salida JSON de PRISMA™ (en <em>Ingresar JSON</em>) o correr la demo ahora mismo con el caso interactivo de María.`
-            }</p>
+            <p><strong>PRISMA™ Mobile (Próximamente · iOS y Android):</strong> Nuestra app nativa unificada para teléfonos y tabletas está en calibración final: ejecuta PRISMA-Core 4B directo en el dispositivo mediante llama.cpp (Modo Autónomo en ≥8 GB RAM y Modo Satélite offline en &lt;8 GB RAM), con compatibilidad JSON 1:1 con computadora y Reportes Oficiales editables (.pdf / .txt).</p>
             <div class="dl-actions">
-              <a class="dl-btn-primary" href="visor.html">Abrir PRISMA™ Visor (Móvil offline) →</a>
-              <a class="dl-btn-secondary" href="start.html#mobile">PRISMA™ Mobile →</a>
+              <a class="dl-btn-secondary" href="start.html#mobile">Ver detalles de PRISMA™ Mobile →</a>
             </div>
           </div>
         `,
@@ -2968,23 +2962,26 @@
       updateThemeScreenshots();
     }
 
+    const SHOW_MOBILE_GALLERY = false;
     let galleryDevice = "desktop";
     let galleryStep = "01";
 
     const GALLERY_COPY = {
       en: {
         heading: "On-device captures",
-        subtitle: "Real screens of PRISMA™ running 100% offline on computer and mobile. Switch device or step below, and click any capture to zoom in and explore details.",
+        subtitle: "Real screens of PRISMA™ running 100% offline on computer and in native mobile testing. Switch device or step below, and click any capture to zoom in.",
+        subtitleDesktopOnly: "Real screens of PRISMA™ running 100% offline on computer. Switch step below, and click any capture to zoom in.",
         devDesktop: "Computer (Desktop)",
-        devMobile: "Mobile (iOS · Android)",
+        devMobile: "Mobile & Tablet (Preview)",
         stepsDesktop: {
           "01": "1. Data capture & narrative note",
           "02": "2. ℝ⁸ projection",
           "03": "3. Official Report"
         },
         stepsMobile: {
-          "01": "1. ℝ⁸ projection (Airplane mode)",
-          "02": "2. Offline share (QR)"
+          "01": "1. Observation & educability",
+          "02": "2. On-device 4B ℝ⁸ preview",
+          "03": "3. ℝ⁸ mirror & reports"
         },
         captionsDesktop: {
           "01": "Student profile, non-punitive educability check (acute somatic strain), narrative observation, and manual educator sliders — 100% offline.",
@@ -2992,25 +2989,28 @@
           "03": "One-click synthesis aligned to official curricular frameworks (IB MYP/PYP/DP, SEP/NEM, CCH, Cambridge, or Custom) with clean Word (.docx) export."
         },
         captionsMobile: {
-          "01": "PRISMA™ Visor running in airplane mode: RED educability safeguard and ℝ⁸ vector mirror projected directly on the phone.",
-          "02": "100% offline sharing via static QR code or native share sheet (AirDrop, Messages), ready to open on any phone."
+          "01": "Native iOS preview running PRISMA-Core 4B locally on Metal GPU: educability record and narrative classroom observation — 100% offline.",
+          "02": "Live on-device 4B projection: RED educability safeguard active, selective resilience amplification, and traceable evidence quotes before saving.",
+          "03": "Consolidated ℝ⁸ mirror with decibel deltas, 1:1 bidirectional JSON sync with desktop, and editable Official Report export (.pdf / .txt)."
         },
-        mobileNote: `Unified native iOS &amp; Android app in development. Today you can already test the 100% offline mobile viewer (compatible with PocketPal AI): <a href="visor.html">Open PRISMA™ Visor →</a>`,
+        mobileNote: `Native iOS &amp; Android app (PRISMA-Core 4B on-device) in final testing. <a href="start.html#mobile">See PRISMA™ Mobile details →</a>`,
         missingPreview: "Preview image not found in local folder:"
       },
       es: {
         heading: "Capturas en el dispositivo",
-        subtitle: "Pantallas reales de PRISMA™ operando 100 % sin conexión en computadora y celular. Cambia de dispositivo o paso abajo y haz clic en cualquier captura para ampliarla y recorrer los detalles.",
+        subtitle: "Pantallas reales de PRISMA™ operando 100 % sin conexión en computadora y en pruebas nativas móviles. Cambia de dispositivo o paso abajo y haz clic en cualquier captura para ampliarla.",
+        subtitleDesktopOnly: "Pantallas reales de PRISMA™ operando 100 % sin conexión en computadora. Cambia de paso abajo y haz clic en cualquier captura para ampliarla.",
         devDesktop: "Computadora",
-        devMobile: "Celular (iOS · Android)",
+        devMobile: "Celular y tableta (Vista previa)",
         stepsDesktop: {
           "01": "1. Captura de datos y nota narrativa",
           "02": "2. Proyección en ℝ⁸",
           "03": "3. Reporte oficial"
         },
         stepsMobile: {
-          "01": "1. Proyección en ℝ⁸ (Modo avión)",
-          "02": "2. Compartir offline (QR)"
+          "01": "1. Observación y educabilidad",
+          "02": "2. Análisis local 4B en ℝ⁸",
+          "03": "3. Espejo ℝ⁸ y reportes"
         },
         captionsDesktop: {
           "01": "Ficha del estudiante, registro de educabilidad no punitivo (malestar agudo), nota narrativa y calibración manual docente — 100 % sin conexión.",
@@ -3018,10 +3018,11 @@
           "03": "Síntesis oficial alineada a marcos curriculares (SEP/NEM, IB, CCH, Cambridge o Personalizado) lista para copiar o descargar en Word (.docx)."
         },
         captionsMobile: {
-          "01": "PRISMA™ Visor operando en modo avión: resguardo de educabilidad en Semáforo ROJO y espejo vectorial ℝ⁸ directo en el teléfono.",
-          "02": "Compartir 100 % offline mediante código QR estático o enlace directo (AirDrop, WhatsApp, Mensajes), listo para abrir en cualquier teléfono."
+          "01": "Vista previa nativa en iOS corriendo PRISMA-Core 4B en local (GPU Metal): registro de educabilidad y observación narrativa — 100 % sin conexión.",
+          "02": "Previsualización local con 4B: Semáforo ROJO activo, amplificación selectiva por resiliencia y citas textuales trazables antes de guardar.",
+          "03": "Espejo ℝ⁸ consolidado con deltas en decibeles, compatibilidad JSON 1:1 con computadora y exportación de Reportes Oficiales editables (.pdf / .txt)."
         },
-        mobileNote: `App nativa unificada (iOS y Android) en desarrollo. Hoy ya puedes probar el visor móvil 100 % offline (compatible con PocketPal AI): <a href="visor.html">Abrir PRISMA™ Visor →</a>`,
+        mobileNote: `App nativa para iOS y Android (PRISMA-Core 4B en el dispositivo) en calibración final. <a href="start.html#mobile">Ver detalles de PRISMA™ Mobile →</a>`,
         missingPreview: "Imagen de vista previa no encontrada en la carpeta local:"
       }
     };
@@ -3058,11 +3059,7 @@
     }
 
     function setGalleryStep(step) {
-      if (galleryDevice === "mobile") {
-        galleryStep = (step === "02") ? "02" : "01";
-      } else {
-        galleryStep = (step === "02" || step === "03") ? step : "01";
-      }
+      galleryStep = (step === "02" || step === "03") ? step : "01";
       updateThemeScreenshots();
     }
 
@@ -3073,14 +3070,14 @@
       const otherLoc = loc === "es" ? "en" : "es";
       const g = GALLERY_COPY[loc];
 
-      if (galleryDevice === "mobile" && galleryStep === "03") {
-        galleryStep = "01";
-      }
+      if (!SHOW_MOBILE_GALLERY) galleryDevice = "desktop";
+      const devGroup = document.getElementById("galDevGroup");
+      if (devGroup) devGroup.style.display = SHOW_MOBILE_GALLERY ? "" : "none";
 
       const headEl = document.getElementById("galleryHeading");
       if (headEl) headEl.innerHTML = `${hIcon('camera')}<span>${g.heading}</span>`;
       const subEl = document.getElementById("gallerySubtitle");
-      if (subEl) subEl.textContent = g.subtitle;
+      if (subEl) subEl.textContent = SHOW_MOBILE_GALLERY ? g.subtitle : g.subtitleDesktopOnly;
       const btnDesk = document.getElementById("galDevDesktop");
       const btnMob = document.getElementById("galDevMobile");
       if (btnDesk) {
@@ -3096,14 +3093,9 @@
       ["01", "02", "03"].forEach(s => {
         const b = document.getElementById("galStep" + s);
         if (!b) return;
-        if (galleryDevice === "mobile" && s === "03") {
-          b.style.display = "none";
-          b.classList.remove("active");
-        } else {
-          b.style.display = "";
-          b.textContent = stepMap[s];
-          b.classList.toggle("active", galleryStep === s);
-        }
+        b.style.display = "";
+        b.textContent = stepMap[s];
+        b.classList.toggle("active", galleryStep === s);
       });
 
       const stage = document.getElementById("galleryStage");
@@ -3141,9 +3133,11 @@
           ], showMissing);
         } else {
           applyImgWithFallback(img, [
-            `img/visor${galleryStep}-${loc}-${theme}.png`,
-            `img/visor${galleryStep}-${loc}-${otherTheme}.png`,
-            `img/visor${galleryStep}-${otherLoc}-${theme}.png`
+            `img/mobile${galleryStep}-${loc}-${theme}.png`,
+            `img/mobile${galleryStep}-${loc}-${otherTheme}.png`,
+            `img/mobile${galleryStep}-${otherLoc}-${theme}.png`,
+            `img/mobile${galleryStep}-es-light.jpg`,
+            `img/mobile${galleryStep}-es-light.png`
           ], showMissing);
         }
       }
@@ -3347,7 +3341,7 @@
       document.getElementById("tab-btn-architecture").innerHTML = `${ICONS.building}<span>${data.tabs.architecture}</span>`;
       document.getElementById("tab-btn-ethos").innerHTML = `${ICONS.atomHeart}<span>${data.tabs.ethos}</span>`;
       document.getElementById("tab-btn-prototype").innerHTML = `${ICONS.sliders}<span>${data.tabs.prototype}</span>`;
-      document.getElementById("tab-btn-interface").innerHTML = `${ICONS.devices}<span>${data.tabs.interface}</span>`;
+      document.getElementById("tab-btn-interface").innerHTML = `${ICONS.download}<span>${data.tabs.interface}</span>`;
       document.getElementById("vision-content").innerHTML = data.vision;
       document.getElementById("architecture-content").innerHTML = data.architecture;
       document.getElementById("ethos-content").innerHTML = data.ethos;

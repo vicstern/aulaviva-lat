@@ -450,6 +450,7 @@
       transition: background 0.2s;
     }
     .btn-primary:hover { background: #2ea043; }
+    .btn-primary svg { width: 16px; height: 16px; flex-shrink: 0; }
     .btn-disabled {
       display: inline-flex;
       align-items: center;
@@ -480,47 +481,6 @@
     }
     .btn-secondary:hover { border-color: var(--accent-blue); color: var(--text-main) !important; }
 
-    /* Plantilla copiable para PocketPal AI */
-    .template-details {
-      background: var(--card-inner);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin: 16px 0;
-    }
-    .template-details summary {
-      list-style: none;
-      cursor: pointer;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--accent-blue);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      user-select: none;
-    }
-    .template-details summary::-webkit-details-marker { display: none; }
-    .template-details summary::after { content: "▾"; font-size: 0.9rem; transition: transform 0.2s; }
-    .template-details[open] summary::after { transform: rotate(180deg); }
-    .template-hint {
-      font-size: 0.84rem !important;
-      color: var(--text-muted) !important;
-      margin: 10px 0 !important;
-    }
-    .template-pre {
-      background: var(--surface-deep);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 13px 15px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
-      line-height: 1.55;
-      color: var(--text-body);
-      white-space: pre-wrap;
-      word-break: break-word;
-      margin-bottom: 10px;
-    }
 
     .panel-view { display: none; }
     .panel-view.active { display: block; }
@@ -662,7 +622,6 @@
     <div class="tabs-dock" role="tablist">
       <button type="button" class="tab-btn active" id="tabComputer" onclick="switchDevice('computer')"></button>
       <button type="button" class="tab-btn" id="tabMobile" onclick="switchDevice('mobile')"></button>
-      <a class="tab-btn" id="tabVisor" href="visor.html"></a>
     </div>
   </div>
 
@@ -697,8 +656,8 @@
   <footer id="siteFooter"></footer>
 
   <script>
-    const IS_BETA_LIVE = false;
-    const GUMROAD_URL = "#REEMPLAZAR-CON-URL-GUMROAD";
+    const IS_BETA_LIVE = true;
+    const GUMROAD_URL = "https://aulaviva.gumroad.com/l/prisma";
     const QR_START_URL = "https://aulaviva.lat/start.html";
 
     function kheperSvg(uid, cls = "kheper-svg") {
@@ -717,6 +676,7 @@
     }
 
     const ICONS = {
+      download: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11.5"/><polyline points="7.5 10.5 12 15 16.5 10.5"/><path d="M4 17.5v1.5a1.5 1.5 0 0 0 1.5 1.5h13a1.5 1.5 0 0 0 1.5-1.5v-1.5"/></svg>`,
       laptop: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11.5" rx="1.8"/><path d="M1.8 18.8h20.4"/></svg>`,
       smartphone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><line x1="10.8" y1="18.2" x2="13.2" y2="18.2"/></svg>`,
       prism: `<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="1.5" y1="14" x2="9.2" y2="11.2" stroke="var(--text-main)" stroke-width="1.8"/><line x1="14" y1="9.8" x2="22.5" y2="6.2" stroke="#c084fc" stroke-width="1.6"/><line x1="14.6" y1="11.2" x2="22.5" y2="9.6" stroke="#38bdf8" stroke-width="1.6"/><line x1="15.2" y1="12.6" x2="22.5" y2="13.1" stroke="#4ade80" stroke-width="1.6"/><line x1="15.8" y1="14" x2="22.5" y2="16.4" stroke="#facc15" stroke-width="1.6"/><line x1="16.3" y1="15.4" x2="22.5" y2="19.5" stroke="#f87171" stroke-width="1.6"/><polygon points="12,3.2 20.5,19.5 3.5,19.5" stroke="currentColor" stroke-width="1.65" fill="none"/></svg>`,
@@ -756,10 +716,10 @@ Nota narrativa: "[Describe hechos y acciones concretas observadas en el aula...]
         subTitle: "PRISMA™ — How it runs 100% offline on your device",
         quote: "“Shining white light through learners and projecting its refracted colors to reveal the profound journey of their growth.”",
         bannerPreview: "🧪 <strong>Public Beta launching soon:</strong> PRISMA™ is in final community calibration. Here is how the 100% offline experience works—no coding, no cloud accounts, and zero student data leaving your hardware.",
-        bannerLive: "🧪 <strong>Public Beta Live:</strong> Free for personal use (educators and learners, Apache 2.0) with optional voluntary contribution. Follow these three steps to run PRISMA™ completely offline.",
+        bannerLive: "🧪 <strong>Public Beta Live (Computer):</strong> Free for personal use (educators and learners, Apache 2.0) with optional voluntary contribution. Follow these three steps to run PRISMA™ completely offline.",
+        bannerMobile: "📱 <strong>PRISMA™ Mobile (Coming soon · iOS &amp; Android):</strong> Unified native app running PRISMA-Core 4B directly on phones and tablets is in final testing. Computer Public Beta is available now.",
         tabComputer: "Computer (Mac · Windows · Linux)",
-        tabMobile: "Mobile (iOS · Android)",
-        tabVisor: "PRISMA™ Visor",
+        tabMobile: "Mobile & Tablet (iOS · Android)",
         copyTplBtn: "Copy note template",
         copiedTplBtn: "✓ Template copied",
         computer: `
@@ -768,7 +728,7 @@ Nota narrativa: "[Describe hechos y acciones concretas observadas en el aula...]
           <p>PRISMA™ runs locally on everyday computers. You only need to load the local AI engine once (via download, USB memory, or local copy); from that moment on, you can work permanently in airplane mode.</p>
           <div class="cta-row cta-row-top">
             ${IS_BETA_LIVE
-              ? `<a class="btn-primary" href="${GUMROAD_URL}" target="_blank" rel="noopener noreferrer">Download PRISMA™ (Public Beta)</a>`
+              ? `<a class="btn-primary" href="${GUMROAD_URL}" target="_blank" rel="noopener noreferrer">${ICONS.download}<span>Download PRISMA™ (Public Beta)</span></a>`
               : `<span class="btn-disabled">Public Beta download opening soon</span>`
             }
             <button type="button" class="btn-secondary" onclick="openQrModal()">↗ Share / QR</button>
@@ -782,7 +742,7 @@ Nota narrativa: "[Describe hechos y acciones concretas observadas en el aula...]
             <div class="step-box">
               <span class="step-num">2</span>
               <strong>Run the guided installer (once)</strong>
-              <p>The installer checks your computer's RAM, configures Ollama locally, and downloads the right PRISMA-Core engine for your hardware.</p>
+              <p>Install <strong>Ollama</strong> and <strong>Python 3</strong> (both free), unzip the folder, and double-click <code>install_and_run.command</code> on macOS <em>(if blocked: System Settings → Privacy &amp; Security → Open Anyway)</em>, <code>install_and_run.bat</code> on Windows <em>(SmartScreen: More info → Run anyway)</em>, or run <code>install_and_run.sh</code> on Linux. It checks your RAM and downloads the right PRISMA-Core engine once.</p>
             </div>
             <div class="step-box">
               <span class="step-num">3</span>
@@ -809,36 +769,28 @@ Nota narrativa: "[Describe hechos y acciones concretas observadas en el aula...]
         `,
         mobile: `
           <div class="beta-callout-banner" id="bannerSlotMob"></div>
-          <h2>${hIcon('smartphone')}<span>PRISMA™ Mobile — 100% on-device</span></h2>
-          <p>Classroom observation happens on the move, not tied to a desk. A unified, offline mobile experience lets educators and learners capture observations, record educability conditions, and visualize ℝ⁸ growth right in their pocket.</p>
+          <h2>${hIcon('smartphone')}<span>PRISMA™ Mobile — 100% on-device (Coming soon)</span></h2>
+          <p>Classroom observation happens on the move, not tied to a desk. Our native iOS &amp; Android app for phones and tablets is in final testing so educators and learners can capture observations, safeguard educability conditions, and visualize ℝ⁸ growth right in their pocket.</p>
           <div class="steps-grid">
             <div class="step-box">
               <span class="step-num">1</span>
-              <strong>Unified Native App (iOS &amp; Android)</strong>
-              <p>In development: one-tap guided download of PRISMA-Core 2B (~1.27 GB) running directly on your phone with no intermediate apps, encrypted local history, and editable Official Report export (Word / .docx).</p>
+              <strong>On-Device 4B Engine + Satellite Mode</strong>
+              <p>Runs PRISMA-Core 4B (~2.71 GB) natively via llama.cpp (Metal GPU / OpenCL) on ≥8 GB RAM devices, with automatic offline Satellite Mode on &lt;8 GB RAM—zero cloud or intermediate apps.</p>
             </div>
             <div class="step-box">
               <span class="step-num">2</span>
-              <strong>No subscriptions or cloud servers</strong>
-              <p>Same human-sovereign ethos as computer: free for personal use (educators and learners), operating completely offline once the local model is on your device.</p>
+              <strong>1:1 JSON Sync &amp; Official Reports</strong>
+              <p>Full bidirectional JSON compatibility with desktop PRISMA™, tactile 0.1 dB manual calibration, and editable Official Report drafts (.pdf / .txt) aligned to SEP/NEM, IB, CCH, Cambridge, or custom frameworks.</p>
             </div>
             <div class="step-box">
               <span class="step-num">3</span>
-              ${IS_BETA_LIVE
-                ? `<strong>Available today: PocketPal AI + PRISMA™ Visor</strong><p>Today you can already analyze your classroom note with PRISMA-Core 2B on your phone using PocketPal AI and paste the result into PRISMA™ Visor (via <em>Enter JSON</em>) to get the ℝ⁸ vector map and educability safeguard—or run the demo right now in airplane mode with María's interactive case.</p>`
-                : `<strong>PRISMA™ Visor (available today) · PocketPal AI (coming soon)</strong><p>Direct mobile analysis with PRISMA-Core 2B (PocketPal AI): coming soon. Today you can open PRISMA™ Visor in airplane mode to explore María's interactive demo or paste any PRISMA™ JSON output.</p>`
-              }
+              <strong>Zero cloud &amp; Zero-Trace Wipe</strong>
+              <p>Free for personal use (educators and learners), completely offline once downloaded, with double-confirmed local wipe to protect student privacy at any moment.</p>
             </div>
           </div>
-          <details class="template-details"${IS_BETA_LIVE ? " open" : ""}>
-            <summary>📋 ${IS_BETA_LIVE ? "Ready-to-use classroom note template for PocketPal AI (PRISMA-Core 2B)" : "Preview: classroom note template for PocketPal AI (coming soon)"}</summary>
-            <p class="template-hint">Because mobile PocketPal AI uses a chat box instead of form menus, this short template structures the student's educability baseline and classroom observation. Then the JSON output pastes directly into PRISMA™ Visor (<em>Enter JSON</em>).</p>
-            <pre class="template-pre" id="mobileTemplatePre"></pre>
-            <button type="button" class="btn-secondary" id="btnCopyTemplate" onclick="copyMobileTemplate()">Copy note template</button>
-          </details>
           <div class="cta-row">
             <a class="btn-secondary" href="index.html#how">← Back to Aula Viva®</a>
-            <a class="btn-primary" href="visor.html">Open PRISMA™ Visor (Mobile Offline) →</a>
+            <button type="button" class="btn-primary" onclick="switchDevice('computer'); window.scrollTo(0, 0);">Get Computer Public Beta →</button>
           </div>
         `,
         inst: `
@@ -853,10 +805,10 @@ Nota narrativa: "[Describe hechos y acciones concretas observadas en el aula...]
         subTitle: "PRISMA™ — Cómo funciona 100 % sin conexión en tu dispositivo",
         quote: "«Hacer brillar luz blanca a través de cada estudiante y proyectar sus colores refractados para revelar el profundo camino de su crecimiento.»",
         bannerPreview: "🧪 <strong>Public Beta próximamente:</strong> PRISMA™ está en fase final de calibración comunitaria. Aquí puedes ver cómo funciona la experiencia 100 % offline: sin programar, sin cuentas en la nube y sin que ningún dato estudiantil salga de tu equipo.",
-        bannerLive: "🧪 <strong>Public Beta disponible:</strong> Gratuito para uso personal (docentes y estudiantes, Apache 2.0) con aportación voluntaria opcional. Sigue estos tres pasos para ejecutar PRISMA™ 100 % sin conexión.",
+        bannerLive: "🧪 <strong>Public Beta disponible (Computadora):</strong> Gratuito para uso personal (docentes y estudiantes, Apache 2.0) con aportación voluntaria opcional. Sigue estos tres pasos para ejecutar PRISMA™ 100 % sin conexión.",
+        bannerMobile: "📱 <strong>PRISMA™ Mobile (Próximamente · iOS y Android):</strong> App nativa unificada con PRISMA-Core 4B directo en teléfonos y tabletas, en calibración final. La edición de computadora ya está disponible.",
         tabComputer: "Computadora (Mac · Windows · Linux)",
-        tabMobile: "Celular (iOS · Android)",
-        tabVisor: "PRISMA™ Visor",
+        tabMobile: "Celular y tableta (iOS · Android)",
         copyTplBtn: "Copiar plantilla de nota",
         copiedTplBtn: "✓ Plantilla copiada",
         computer: `
@@ -865,7 +817,7 @@ Nota narrativa: "[Describe hechos y acciones concretas observadas en el aula...]
           <p>PRISMA™ opera localmente en computadoras cotidianas. Solo necesitas cargar el motor local de IA una vez (por descarga, memoria USB o copia local); a partir de ahí puedes trabajar de forma permanente en modo avión.</p>
           <div class="cta-row cta-row-top">
             ${IS_BETA_LIVE
-              ? `<a class="btn-primary" href="${GUMROAD_URL}" target="_blank" rel="noopener noreferrer">Descargar PRISMA™ (Public Beta)</a>`
+              ? `<a class="btn-primary" href="${GUMROAD_URL}" target="_blank" rel="noopener noreferrer">${ICONS.download}<span>Descargar PRISMA™ (Public Beta)</span></a>`
               : `<span class="btn-disabled">Descarga de Public Beta disponible próximamente</span>`
             }
             <button type="button" class="btn-secondary" onclick="openQrModal()">↗ Compartir / QR</button>
@@ -879,7 +831,7 @@ Nota narrativa: "[Describe hechos y acciones concretas observadas en el aula...]
             <div class="step-box">
               <span class="step-num">2</span>
               <strong>Ejecuta el instalador guiado (una sola vez)</strong>
-              <p>El lanzador detecta la memoria RAM de tu equipo, configura Ollama en local y descarga el motor PRISMA-Core ideal para tu computadora.</p>
+              <p>Instala <strong>Ollama</strong> y <strong>Python 3</strong> (ambos gratuitos), descomprime la carpeta y haz doble clic en <code>install_and_run.command</code> en macOS <em>(si aparece aviso: Configuración del Sistema → Privacidad y seguridad → Abrir de todas formas)</em>, en <code>install_and_run.bat</code> en Windows <em>(SmartScreen: Más información → Ejecutar de todas formas)</em> o ejecuta <code>install_and_run.sh</code> en Linux. Detecta tu RAM y descarga el motor ideal una sola vez.</p>
             </div>
             <div class="step-box">
               <span class="step-num">3</span>
@@ -906,36 +858,28 @@ Nota narrativa: "[Describe hechos y acciones concretas observadas en el aula...]
         `,
         mobile: `
           <div class="beta-callout-banner" id="bannerSlotMob"></div>
-          <h2>${hIcon('smartphone')}<span>PRISMA™ Mobile — 100 % en el dispositivo</span></h2>
-          <p>La observación en el aula sucede en movimiento, no atada a un escritorio. Una experiencia móvil unificada y aislada de la nube permite que docentes y estudiantes registren observaciones, condiciones de educabilidad y mapas en ℝ⁸ directo en su bolsillo.</p>
+          <h2>${hIcon('smartphone')}<span>PRISMA™ Mobile — 100 % en el dispositivo (Próximamente)</span></h2>
+          <p>La observación en el aula sucede en movimiento, no atada a un escritorio. Nuestra app nativa para teléfonos y tabletas (iOS y Android) está en calibración final para que docentes y estudiantes registren observaciones, resguarden condiciones de educabilidad y visualicen su crecimiento en ℝ⁸ directo en su bolsillo.</p>
           <div class="steps-grid">
             <div class="step-box">
               <span class="step-num">1</span>
-              <strong>App nativa unificada (iOS y Android)</strong>
-              <p>En desarrollo: descarga guiada en un toque de PRISMA-Core 2B (~1.27 GB) corriendo directo en tu teléfono sin apps intermedias, expedientes locales cifrados y exportación de Reportes Oficiales editables (Word / .docx).</p>
+              <strong>Motor local 4B + Modo Satélite</strong>
+              <p>Ejecuta PRISMA-Core 4B (~2.71 GB) de forma nativa vía llama.cpp (GPU Metal / OpenCL) en equipos con ≥8 GB RAM, y opera en Modo Satélite offline en equipos con &lt;8 GB RAM — sin nube ni apps intermedias.</p>
             </div>
             <div class="step-box">
               <span class="step-num">2</span>
-              <strong>Sin suscripciones ni servidores en la nube</strong>
-              <p>El mismo ethos de soberanía humana que en computadora: gratuito para uso personal (docentes y estudiantes), operando 100 % sin internet una vez cargado el motor.</p>
+              <strong>Compatibilidad JSON 1:1 y Reportes Oficiales</strong>
+              <p>Intercambio bidireccional 1:1 con PRISMA™ de computadora, calibración manual táctil cada 0.1 dB y borradores editables de Reportes Oficiales (.pdf / .txt) alineados a SEP/NEM, IB, CCH, Cambridge o marcos propios.</p>
             </div>
             <div class="step-box">
               <span class="step-num">3</span>
-              ${IS_BETA_LIVE
-                ? `<strong>Disponible hoy: PocketPal AI + PRISMA™ Visor</strong><p>Hoy ya puedes hacer el análisis de tu nota docente con PRISMA-Core 2B en tu teléfono usando PocketPal AI y pegar el resultado en PRISMA™ Visor (en el botón de <em>Ingresar JSON</em>) para obtener el mapa vectorial en ℝ⁸ y el semáforo de educabilidad —o correr la demo ahora mismo en modo avión con el caso interactivo de María.</p>`
-                : `<strong>PRISMA™ Visor (disponible hoy) · PocketPal AI (próximamente)</strong><p>Análisis móvil directo con PRISMA-Core 2B (PocketPal AI): próximamente. Hoy ya puedes abrir PRISMA™ Visor en modo avión para explorar la demo interactiva de María o pegar cualquier salida JSON de PRISMA™.</p>`
-              }
+              <strong>Cero nube y borrado sin rastro</strong>
+              <p>Gratuito para uso personal (docentes y estudiantes), 100 % offline tras la carga inicial y con borrado local de doble confirmación para resguardar la privacidad estudiantil.</p>
             </div>
           </div>
-          <details class="template-details"${IS_BETA_LIVE ? " open" : ""}>
-            <summary>📋 ${IS_BETA_LIVE ? "Plantilla de nota docente para PocketPal AI (PRISMA-Core 2B)" : "Vista previa: plantilla de nota docente para PocketPal AI (próximamente)"}</summary>
-            <p class="template-hint">Como PocketPal AI funciona en un chat sin menús desplegables, esta plantilla breve ordena el estado de educabilidad y tu observación. Después la salida JSON se pega directo en PRISMA™ Visor (<em>Ingresar JSON</em>).</p>
-            <pre class="template-pre" id="mobileTemplatePre"></pre>
-            <button type="button" class="btn-secondary" id="btnCopyTemplate" onclick="copyMobileTemplate()">Copiar plantilla de nota</button>
-          </details>
           <div class="cta-row">
             <a class="btn-secondary" href="index.html#how">← Volver a Aula Viva®</a>
-            <a class="btn-primary" href="visor.html">Abrir PRISMA™ Visor (Móvil offline) →</a>
+            <button type="button" class="btn-primary" onclick="switchDevice('computer'); window.scrollTo(0, 0);">Descargar edición de computadora →</button>
           </div>
         `,
         inst: `
@@ -1007,7 +951,6 @@ Nota narrativa: "[Describe hechos y acciones concretas observadas en el aula...]
       document.getElementById("primaryQuote").textContent = c.quote;
       document.getElementById("tabComputer").innerHTML = `${ICONS.laptop}<span>${c.tabComputer}</span>`;
       document.getElementById("tabMobile").innerHTML = `${ICONS.smartphone}<span>${c.tabMobile}</span>`;
-      document.getElementById("tabVisor").innerHTML = `${ICONS.prism}<span>${c.tabVisor}</span>`;
       document.getElementById("computerCard").innerHTML = c.computer;
       document.getElementById("mobileCard").innerHTML = c.mobile;
       document.getElementById("instCard").innerHTML = c.inst;
@@ -1016,7 +959,7 @@ Nota narrativa: "[Describe hechos y acciones concretas observadas en el aula...]
       const b1 = document.getElementById("bannerSlotDesk");
       const b2 = document.getElementById("bannerSlotMob");
       if (b1) b1.innerHTML = bannerHtml;
-      if (b2) b2.innerHTML = bannerHtml;
+      if (b2) b2.innerHTML = c.bannerMobile || bannerHtml;
       const tpl = document.getElementById("mobileTemplatePre");
       if (tpl) tpl.textContent = MOBILE_TEMPLATES[currentLocale];
       updateQrLocale();
