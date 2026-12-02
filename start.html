@@ -592,6 +592,19 @@
       .heading-icon { width: 48px; height: 48px; }
       .heading-icon svg { width: 30px; height: 30px; }
     }
+
+    .step-inline-fix { margin-top: 6px; font-size: 0.88rem; line-height: 1.5; }
+    .step-inline-fix p { margin: 0 0 8px; }
+    .step-inline-fix strong { display: inline !important; margin: 0 !important; font-size: inherit !important; font-weight: 600; color: var(--text-main, inherit); }
+    .step-inline-fix a { color: var(--accent-blue, #58a6ff); text-decoration: none; font-weight: 600; }
+    .step-inline-fix a:hover { text-decoration: underline; }
+    .step-inline-fix code { font-size: 0.8rem; padding: 1px 5px; border-radius: 5px; background: var(--surface-deep, rgba(127,127,127,0.12)); border: 1px solid var(--border, rgba(127,127,127,0.28)); }
+    .step-list { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-direction: column; gap: 5px; }
+    .step-list li { margin: 0; font-size: 0.84rem; }
+    .step-sub { font-size: 0.82rem; color: var(--text-muted, inherit); margin: 0 0 8px !important; }
+    .step-help { margin-top: 6px; padding: 7px 10px; border-radius: 8px; background: var(--surface-deep, rgba(127,127,127,0.08)); border: 1px solid var(--border, rgba(127,127,127,0.28)); font-size: 0.78rem; color: var(--text-muted, inherit); }
+    .step-help summary { cursor: pointer; font-weight: 600; color: var(--text-body, inherit); }
+    .step-help p { margin: 6px 0 0 !important; line-height: 1.45; }
   </style>
 </head>
 <body>
@@ -742,7 +755,7 @@ Nota narrativa: "[Describe hechos y acciones concretas observadas en el aula...]
             <div class="step-box">
               <span class="step-num">2</span>
               <strong>Run the guided installer (once)</strong>
-              <p>Install <strong>Ollama</strong> and <strong>Python 3</strong> (both free), unzip the folder, and double-click <code>install_and_run.command</code> on macOS <em>(if blocked: System Settings → Privacy &amp; Security → Open Anyway)</em>, <code>install_and_run.bat</code> on Windows <em>(SmartScreen: More info → Run anyway)</em>, or run <code>install_and_run.sh</code> on Linux. It checks your RAM and downloads the right PRISMA-Core engine once.</p>
+              <div class="step-inline-fix"><p>Install free <a href="https://ollama.com/download" target="_blank" rel="noopener noreferrer">Ollama</a> and <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">Python 3</a>, unzip the folder, and open your launcher:</p><ul class="step-list"><li><strong>macOS:</strong> double-click <code>install_and_run.command</code></li><li><strong>Windows:</strong> double-click <code>install_and_run.bat</code></li><li><strong>Linux:</strong> run <code>install_and_run.sh</code> in Terminal</li></ul><p class="step-sub">Checks your RAM and downloads the right local engine once.</p><details class="step-help"><summary>First-time security notice?</summary><p><strong>macOS:</strong> click <strong>Done</strong> (not Move to Trash), then <em>System Settings → Privacy &amp; Security → Open Anyway</em>.<br><strong>Windows:</strong> click <em>More info → Run anyway</em>.</p></details></div>
             </div>
             <div class="step-box">
               <span class="step-num">3</span>
@@ -831,7 +844,7 @@ Nota narrativa: "[Describe hechos y acciones concretas observadas en el aula...]
             <div class="step-box">
               <span class="step-num">2</span>
               <strong>Ejecuta el instalador guiado (una sola vez)</strong>
-              <p>Instala <strong>Ollama</strong> y <strong>Python 3</strong> (ambos gratuitos), descomprime la carpeta y haz doble clic en <code>install_and_run.command</code> en macOS <em>(si aparece aviso: Configuración del Sistema → Privacidad y seguridad → Abrir de todas formas)</em>, en <code>install_and_run.bat</code> en Windows <em>(SmartScreen: Más información → Ejecutar de todas formas)</em> o ejecuta <code>install_and_run.sh</code> en Linux. Detecta tu RAM y descarga el motor ideal una sola vez.</p>
+              <div class="step-inline-fix"><p>Instala gratis <a href="https://ollama.com/download" target="_blank" rel="noopener noreferrer">Ollama</a> y <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">Python 3</a>, descomprime la carpeta y abre tu lanzador:</p><ul class="step-list"><li><strong>macOS:</strong> doble clic en <code>install_and_run.command</code></li><li><strong>Windows:</strong> doble clic en <code>install_and_run.bat</code></li><li><strong>Linux:</strong> ejecuta <code>install_and_run.sh</code> en Terminal</li></ul><p class="step-sub">Detecta tu RAM y descarga el motor local ideal una sola vez.</p><details class="step-help"><summary>¿Aviso de seguridad al abrir?</summary><p><strong>macOS:</strong> haz clic en <strong>Listo / Done</strong> (no en Mover al basurero) y ve a <em>Configuración del Sistema → Privacidad y seguridad → Abrir de todas formas</em>.<br><strong>Windows:</strong> haz clic en <em>Más información → Ejecutar de todas formas</em>.</p></details></div>
             </div>
             <div class="step-box">
               <span class="step-num">3</span>
