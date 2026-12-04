@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://aulaviva.lat/">
   <meta property="og:title" content="Aula Viva® | PRISMA™ — Offline Local AI Learning Analytics">
   <meta property="og:description" content="Multidimensional illumination of human learning in ℝ⁸ assisted by local AI. Grounded in the ASPIRE® framework.">
-  <meta property="og:image" content="https://aulaviva.lat/og-cover.png">
+  <meta property="og:image" content="https://aulaviva.lat/og-cover-v2.png">
   <meta name="author" content="Víctor Stern Rodríguez">
   <meta property="article:published_time" content="2026-11-12">
   <meta name="twitter:card" content="summary_large_image">
@@ -871,6 +871,111 @@
       border: 1px solid var(--border);
       color: var(--accent-blue);
       font-size: 0.74rem;
+    }
+    .delta-val.is-neg { color: #f87171; }
+    html[data-theme="light"] .delta-val.is-neg { color: #dc2626; }
+    .delta-val.is-zero { color: var(--accent-blue); }
+    .gallery-carousel-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .gallery-carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 0;
+      width: 100%;
+      border-radius: 12px;
+      outline: none;
+    }
+    .gallery-carousel-track::-webkit-scrollbar { display: none; }
+    .gallery-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 0;
+    }
+    .gallery-slide .preview-card {
+      margin-top: 0;
+      background: var(--surface-deep);
+      width: fit-content;
+      max-width: 100%;
+    }
+    .gallery-slide .preview-card img {
+      width: auto;
+      max-width: 100%;
+      max-height: calc(100vh - 210px);
+      height: auto;
+      margin: 0 auto;
+      cursor: zoom-in;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .gallery-nav-bar {
+      width: 100%;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .gallery-nav-btn {
+      background: var(--surface-deep);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.2s, opacity 0.2s;
+    }
+    .gallery-nav-btn:hover:not(:disabled) { border-color: var(--accent-blue); color: var(--accent-blue); }
+    .gallery-nav-btn:disabled { opacity: 0.35; cursor: default; }
+    .gallery-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      justify-content: center;
+    }
+    .gallery-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: var(--border);
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.2s;
+    }
+    .gallery-dot.active {
+      width: 22px;
+      background: var(--accent-blue);
+    }
+    .gallery-slide-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      margin-right: 6px;
+    }
+    @media (max-width: 768px) {
+      .gallery-slide .preview-card img {
+        max-height: none;
+        width: 100%;
+      }
     }
     
     .dl-box {
@@ -2088,21 +2193,20 @@
           <h3 class="gallery-heading" id="galleryHeading"></h3>
           <p class="gallery-subtitle" id="gallerySubtitle"></p>
         </div>
-        <div class="gallery-toolbar">
+        <div class="gallery-toolbar" id="galDevToolbar" style="display:none;">
           <div class="gallery-pill-group" id="galDevGroup" role="tablist" aria-label="Device">
             <button type="button" class="gallery-pill active" id="galDevDesktop" onclick="setGalleryDevice('desktop')">Computer</button>
             <button type="button" class="gallery-pill" id="galDevMobile" onclick="setGalleryDevice('mobile')">Mobile</button>
           </div>
-          <div class="gallery-pill-group" role="tablist" aria-label="View">
-            <button type="button" class="gallery-pill active" id="galStep01" onclick="setGalleryStep('01')">1. Capture</button>
-            <button type="button" class="gallery-pill" id="galStep02" onclick="setGalleryStep('02')">2. ℝ⁸ Analysis</button>
-            <button type="button" class="gallery-pill" id="galStep03" onclick="setGalleryStep('03')">3. Official Report</button>
-          </div>
         </div>
         <div class="gallery-stage" id="galleryStage">
-          <div class="preview-card" id="galleryCard">
-            <img id="galleryPreviewImg" src="img/screenshot01-en-dark.png" alt="PRISMA on-device interface running offline">
-            <div class="gallery-missing-note" id="galleryMissingNote"></div>
+          <div class="gallery-carousel-wrap">
+            <div class="gallery-carousel-track" id="galleryCarouselTrack" tabindex="0" aria-label="On-device captures carousel"></div>
+          </div>
+          <div class="gallery-nav-bar">
+            <button type="button" class="gallery-nav-btn" id="galPrevBtn" onclick="stepGalleryCarousel(-1)" aria-label="Previous">‹</button>
+            <div class="gallery-dots" id="galleryDots" role="tablist" aria-label="Slide selector"></div>
+            <button type="button" class="gallery-nav-btn" id="galNextBtn" onclick="stepGalleryCarousel(1)" aria-label="Next">›</button>
           </div>
           <div class="gallery-caption-row">
             <span class="gallery-caption-text" id="galleryCaption"></span>
@@ -2552,7 +2656,7 @@
         sandboxIntro: `
           <h2>${hIcon('sliders')}<span>Interactive architectural sandbox</span></h2>
           <div class="callout">
-            <strong>Demonstration notice:</strong> This browser sandbox demonstrates PRISMA's qualitative projection onto ℝ⁸ using the invariant observation of María's water filter prototype. Switch between <strong>Optimal</strong> and <strong>Compromised</strong> educability to observe instantaneous logarithmic amplification and somatic protection in real time.
+            <strong>Demonstration notice:</strong> This browser sandbox demonstrates PRISMA's qualitative projection onto ℝ⁸ using the invariant observation of María's water filter prototype. Switch between <strong>Optimal (standard)</strong> and <strong>Acute strain (protection active)</strong> to observe real PRISMA-Core 4B outputs, somatic protection, and bounded selective amplification in real time.
           </div>
         `,
         btnRun: "Visualize projection",
@@ -2685,7 +2789,7 @@
         sandboxIntro: `
           <h2>${hIcon('sliders')}<span>Sandbox de demostración arquitectónica</span></h2>
           <div class="callout">
-            <strong>Aviso de demostración:</strong> Este sandbox interactivo demuestra la proyección cualitativa hacia ℝ⁸ utilizando la observación invariante del filtro de agua de María. Alterna entre condición <strong>Óptima</strong> y <strong>Comprometida</strong> para comprobar la amplificación logarítmica y el resguardo somático en tiempo real.
+            <strong>Aviso de demostración:</strong> Este sandbox interactivo demuestra la proyección cualitativa hacia ℝ⁸ utilizando la observación invariante del filtro de agua de María. Alterna entre <strong>Óptima (estándar)</strong> y <strong>Malestar agudo (protección activa)</strong> para observar salidas reales de PRISMA-Core 4B, la protección somática y la amplificación selectiva acotada en tiempo real.
           </div>
         `,
         btnRun: "Visualizar proyección",
@@ -2744,72 +2848,72 @@
     };
 
     const MARIA_NOTE = {
-      en: "Student: María | Academic level: Secondary Education\nTeacher narrative observation (invariant):\n\"Today María led the construction of the water filter prototype. She resolved a team conflict by listening to her peers and adjusted materials following an initial filtration test failure. Observing slow flow, she examined sand density and halved the layer thickness. When her team became distracted by their phones, she called them together to assign roles for tomorrow's presentation.\"",
-      es: "Estudiante: María | Nivel educativo: Educación Secundaria\nNota narrativa docente (invariante):\n\"Hoy María lideró la construcción del prototipo de filtro de agua. Resolvió un conflicto en su equipo escuchando a sus compañeras y ajustó los materiales tras un primer fallo en la prueba de filtración. Notó que el flujo estaba muy lento, revisó la densidad de la arena y redujo la capa a la mitad. Cuando su equipo se distrajo con los teléfonos, los llamó para repartir las tareas de la presentación de mañana.\""
+      en: "Student: María (Sample) | Educational level: Lower Secondary / Middle School\nTeacher narrative observation (invariant):\n\"Today María led the construction of the water filter prototype. She noticed the flow was too slow, examined the sand density, and halved the layer thickness. When her team became distracted by their phones, she called them together to assign tasks for tomorrow's presentation. During recess, she experienced a severe episode of frustration after being picked last for the soccer teams. She yelled, threw her backpack, and then refused to speak with her group during class. At the end of the day, she apologized to her classmates and to me on her own initiative.\"",
+      es: "Estudiante: María (Ejemplo) | Nivel educativo: Educación Secundaria\nNota narrativa docente (invariante):\n\"Hoy María lideró la construcción del prototipo de filtro de agua. Notó que el flujo estaba muy lento, revisó la densidad de la arena y redujo la capa a la mitad. Cuando su equipo se distrajo con los teléfonos, los llamó para repartir las tareas de la presentación de mañana. En el descanso tuvo un episodio severo de frustración porque la escogieron al final para los equipos de fútbol. Gritó, aventó su mochila y después se negó a hablar con el equipo durante la clase. Al final del día, se disculpó con sus compañeras y conmigo, por su propia iniciativa.\""
     };
 
     const SANDBOX_DATA = {
       en: {
         optimal: {
-          triage: "<strong>Sociophysiological record:</strong><br>Sleep / rest: > 7 hours (optimal)<br>Food / nutrition: Complete (adequate)<br>Holistic well-being: Optimal well-being (no pain, discomfort, or fatigue)",
-          statusText: "🟢 GREEN — Optimal Condition: Baseline socio-physiological state stable.",
+          triage: "<strong>Biopsychosocial record:</strong><br>Sleep / rest: &gt; 7 hours (optimal)<br>Food / nutrition: Complete (adequate)<br>Holistic well-being: Optimal well-being (no pain, discomfort, or fatigue)",
+          statusText: "🟢 GREEN — Stable Baseline: No active biopsychosocial constraints; standard criteria applied.",
           statusColor: "#3fb950",
           deltas: [
-            { axisIdx: 0, axis: "Inquiry & research", baseVal: 1.3, adjVal: 0.0, quote: "empirical adjustment of sand density following initial test failure" },
-            { axisIdx: 1, axis: "Critical & analytical thinking", baseVal: 1.0, adjVal: 0.0, quote: "identified root cause of slow flow and corrected physical parameters" },
-            { axisIdx: 2, axis: "Ethical reasoning", baseVal: 1.3, adjVal: 0.0, quote: "mediated peer disagreement and prioritized group purpose over distraction" },
-            { axisIdx: 3, axis: "Intercultural agency", baseVal: 0.6, adjVal: 0.0, quote: "facilitated peer collaboration without authoritarian imposition" },
-            { axisIdx: 4, axis: "Collaborative leadership", baseVal: 1.5, adjVal: 0.0, quote: "actively organized task distribution for upcoming presentation" },
-            { axisIdx: 5, axis: "Technical mastery", baseVal: 1.3, adjVal: 0.0, quote: "executed prototype re-assembly and layer calibration" },
-            { axisIdx: 6, axis: "Resilience & self-management", baseVal: 1.5, adjVal: 0.0, quote: "persevered past initial test failure without task abandonment" },
-            { axisIdx: 7, axis: "Metacognitive reflection", baseVal: 1.0, adjVal: 0.0, quote: "demonstrated self-monitoring during iterative design adjustment" }
+            { axisIdx: 0, axis: "Inquiry & research", baseVal: 1.6, pct: 20, adjVal: 0.0, quote: "María identified a technical flaw (slow flow), hypothesized a cause (sand density), and empirically tested a solution (halved layer thickness). This demonstrates autonomous inquiry and scientific reasoning." },
+            { axisIdx: 1, axis: "Critical & analytical thinking", baseVal: 1.2, pct: 15, adjVal: 0.0, quote: "She decoupled the symptom (slow flow) from the variable (sand density) and logically deduced the necessary adjustment to restore system function." },
+            { axisIdx: 2, axis: "Ethical reasoning", baseVal: 0.8, pct: 10, adjVal: 0.0, quote: "Despite experiencing severe frustration and emotional dysregulation (yelling, throwing items), María initiated a voluntary apology to her classmates and the teacher, demonstrating moral commitment and repair of harm." },
+            { axisIdx: 3, axis: "Intercultural agency", baseVal: 1.2, pct: 15, adjVal: 0.0, quote: "She mediated a conflict within her diverse group (distracted peers) by re-engaging them in shared purpose, validating their participation in the collective project." },
+            { axisIdx: 4, axis: "Collaborative leadership", baseVal: 1.6, pct: 20, adjVal: 0.0, quote: "She assumed leadership by organizing tasks for the presentation and re-engaging distracted peers, balancing autonomous action with collective execution." },
+            { axisIdx: 5, axis: "Practical & technical mastery", baseVal: 1.6, pct: 20, adjVal: 0.0, quote: "She successfully executed the technical calibration of the water filter prototype, adjusting material parameters to achieve the desired flow rate." },
+            { axisIdx: 6, axis: "Resilience & self-management", baseVal: -0.4, pct: -5, adjVal: 0.0, quote: "The student experienced a significant emotional setback (frustration, aggression, withdrawal) but demonstrated resilience by recovering to apologize and re-engage. However, the initial outburst represents a temporary loss of self-regulation." },
+            { axisIdx: 7, axis: "Metacognitive reflection", baseVal: 0.8, pct: 10, adjVal: 0.0, quote: "Her spontaneous apology indicates an emerging awareness of her impact on others and a willingness to reflect on her behavior, even without explicit verbal articulation of the lesson learned." }
           ]
         },
         compromised: {
-          triage: "<strong>Sociophysiological record:</strong><br>Sleep / rest: > 7 hours (optimal)<br>Food / nutrition: Complete (adequate)<br>Holistic well-being: Acute discomfort (severe colic, pain, or fatigue from domestic emergency/care)",
-          statusText: "🟡 YELLOW — Pedagogical Attention: Prioritize rest and somatic recovery before demanding higher cognitive or physical load. Acute distress from domestic emergency may affect frustration tolerance and technical precision.",
-          statusColor: "#e3b341",
+          triage: "<strong>Biopsychosocial record:</strong><br>Sleep / rest: &gt; 7 hours (optimal)<br>Food / nutrition: Complete (adequate)<br>Holistic well-being: Acute discomfort (severe cramps, acute pain, or severe fatigue from domestic emergency/intensive household care)",
+          statusText: "🔴 RED — Educability Alert (Protection Active): Prioritize somatic care and emotional containment. Acknowledge that her emotional outburst and withdrawal were likely dysregulation triggered by acute pain and exhaustion, not academic sabotage. Validate her resilience in returning to the task and apologizing despite her physical state.",
+          statusColor: "#f87171",
           deltas: [
-            { axisIdx: 0, axis: "Inquiry & research", baseVal: 1.6, adjVal: 0.0, quote: "evidence of troubleshooting in filtration test and empirical hypothesis formulation ⚡ [Amplified by socio-physiological resilience]" },
-            { axisIdx: 1, axis: "Critical & analytical thinking", baseVal: 1.2, adjVal: 0.0, quote: "material adjustment after failure indicates variable analysis and system error detection ⚡ [Amplified by socio-physiological resilience]" },
-            { axisIdx: 2, axis: "Ethical reasoning", baseVal: 1.6, adjVal: 0.0, quote: "active listening to peers to resolve conflict, demonstrating commitment to group harmony ⚡ [Amplified by socio-physiological resilience]" },
-            { axisIdx: 3, axis: "Intercultural agency", baseVal: 0.8, adjVal: 0.0, quote: "openness to dialogue and collaborative conflict resolution across diverse perspectives ⚡ [Amplified by socio-physiological resilience]" },
-            { axisIdx: 4, axis: "Collaborative leadership", baseVal: 1.9, adjVal: 0.0, quote: "led prototype construction and organized team roles through active listening ⚡ [Amplified by socio-physiological resilience]" },
-            { axisIdx: 5, axis: "Technical mastery", baseVal: 1.6, adjVal: 0.0, quote: "executed prototype assembly, material calibration, and debugging after initial test failure ⚡ [Amplified by socio-physiological resilience]" },
-            { axisIdx: 6, axis: "Resilience & self-management", baseVal: 2.6, adjVal: 0.0, quote: "overcame initial filtration failure and led team under acute somatic distress ⚡ [Amplified by socio-physiological resilience]" },
-            { axisIdx: 7, axis: "Metacognitive reflection", baseVal: 1.2, adjVal: 0.0, quote: "process awareness and self-regulation in response to iterative error ⚡ [Amplified by socio-physiological resilience]" }
+            { axisIdx: 0, axis: "Inquiry & research", baseVal: 1.9, pct: 25, adjVal: 0.0, quote: "María identified a technical flaw (slow flow), hypothesized a cause (sand density), and empirically adjusted the variable (halved layer thickness) to resolve the issue autonomously." },
+            { axisIdx: 1, axis: "Critical & analytical thinking", baseVal: 1.6, pct: 20, adjVal: 0.0, quote: "She decoupled the symptom (slow flow) from the root cause (sand density) and applied logical synthesis to modify the system parameters." },
+            { axisIdx: 2, axis: "Ethical reasoning", baseVal: 2.0, pct: 26, adjVal: 0.0, quote: "Despite acute physical pain and emotional distress, she initiated a spontaneous apology to classmates and the teacher, demonstrating moral commitment and voluntary repair of harm. ⚡ [Amplified from +1.6 dB (+20%) · 🔴]" },
+            { axisIdx: 3, axis: "Intercultural agency", baseVal: 1.6, pct: 20, adjVal: 0.0, quote: "She mediated a conflict between peers (phone distraction) and coordinated group work without domination, fostering inclusive communication and collective focus." },
+            { axisIdx: 4, axis: "Collaborative leadership", baseVal: 1.6, pct: 20, adjVal: 0.0, quote: "She assumed leadership by assigning tasks for the presentation and re-engaging the distracted team, demonstrating non-coercive coordination and sustaining collective effort." },
+            { axisIdx: 5, axis: "Practical & technical mastery", baseVal: 1.9, pct: 25, adjVal: 0.0, quote: "She successfully executed the prototype construction, calibrated the sand layer, and achieved a functional water filter, demonstrating tangible technical mastery." },
+            { axisIdx: 6, axis: "Resilience & self-management", baseVal: 2.0, pct: 26, adjVal: 0.0, quote: "Despite severe fatigue, acute pain, and an emotional outburst triggered by rejection, she recovered, returned to the task, and apologized. This represents overcoming significant biological and emotional strain. ⚡ [Amplified from +1.6 dB (+20%) · 🔴]" },
+            { axisIdx: 7, axis: "Metacognitive reflection", baseVal: 1.6, pct: 20, adjVal: 0.0, quote: "Her ability to self-assess the technical failure, recognize the group dynamic issue, and voluntarily repair relationships despite her physical suffering indicates deep self-knowledge and emancipated self-critique." }
           ]
         }
       },
       es: {
         optimal: {
-          triage: "<strong>Registro sociofisiológico:</strong><br>Sueño / descanso: > 7 horas (óptimo)<br>Alimentación / nutrición: Completa (adecuada)<br>Bienestar integral: Bienestar óptimo (sin dolor, molestia o fatiga)",
-          statusText: "🟢 Semáforo VERDE — Condición Óptima: Condición sociofisiológica basal estable.",
+          triage: "<strong>Registro sociofisiológico:</strong><br>Sueño / descanso: &gt; 7 horas (óptimo)<br>Alimentación / nutrición: Completa (adecuada)<br>Bienestar integral: Bienestar óptimo (sin dolor, molestia o fatiga)",
+          statusText: "🟢 Semáforo VERDE — Condición Óptima: Condición sociofisiológica basal estable; se aplican criterios estándar.",
           statusColor: "#3fb950",
           deltas: [
-            { axisIdx: 0, axis: "Indagación e investigación", baseVal: 1.3, adjVal: 0.0, quote: "ajuste empírico de densidad de arena tras fallo en la prueba" },
-            { axisIdx: 1, axis: "Pensamiento crítico y analítico", baseVal: 1.0, adjVal: 0.0, quote: "identificación técnica de causa de flujo lento y corrección" },
-            { axisIdx: 2, axis: "Razonamiento ético", baseVal: 1.3, adjVal: 0.0, quote: "resolvió conflicto escuchando a compañeras y priorizó la meta grupal" },
-            { axisIdx: 3, axis: "Agencia intercultural", baseVal: 0.6, adjVal: 0.0, quote: "coordinación respetuosa del equipo sin imposición jerárquica" },
-            { axisIdx: 4, axis: "Liderazgo colaborativo", baseVal: 1.5, adjVal: 0.0, quote: "redistribución activa de tareas ante distracción del grupo" },
-            { axisIdx: 5, axis: "Saber hacer y ejecución técnica", baseVal: 1.3, adjVal: 0.0, quote: "calibración física de materiales y reducción de capa del filtro" },
-            { axisIdx: 6, axis: "Resiliencia y autogestión", baseVal: 1.5, adjVal: 0.0, quote: "superación del fallo inicial en la prueba sin abandono de tarea" },
-            { axisIdx: 7, axis: "Reflexión metacognitiva", baseVal: 1.0, adjVal: 0.0, quote: "monitoreo consciente y autorregulación del proceso de diseño" }
+            { axisIdx: 0, axis: "Indagación e investigación", baseVal: 1.6, pct: 20, adjVal: 0.0, quote: "María identificó una falla técnica (el flujo muy lento), formuló una hipótesis sobre su causa (la densidad de la arena) y probó empíricamente una solución (redujo la capa a la mitad), demostrando indagación autónoma y razonamiento científico." },
+            { axisIdx: 1, axis: "Pensamiento crítico y analítico", baseVal: 1.2, pct: 15, adjVal: 0.0, quote: "Desacopló el síntoma (el flujo lento) de la variable causal (la densidad de la arena) y dedujo con lógica el ajuste necesario para restablecer el funcionamiento del prototipo." },
+            { axisIdx: 2, axis: "Razonamiento ético", baseVal: 0.8, pct: 10, adjVal: 0.0, quote: "A pesar de atravesar un episodio severo de frustración y desregulación emocional (gritar y aventar su mochila), María tomó la iniciativa de disculparse voluntariamente con sus compañeras y docente, mostrando compromiso moral y reparación del vínculo." },
+            { axisIdx: 3, axis: "Agencia intercultural", baseVal: 1.2, pct: 15, adjVal: 0.0, quote: "Medió una desconexión en el grupo (compañeras distraídas con los teléfonos) al reconvocarlas hacia un propósito compartido, validando su participación en el proyecto colectivo." },
+            { axisIdx: 4, axis: "Liderazgo colaborativo", baseVal: 1.6, pct: 20, adjVal: 0.0, quote: "Asumió un liderazgo activo al convocar a su equipo distraído y repartir las tareas para la presentación de mañana, equilibrando iniciativa personal y ejecución colectiva." },
+            { axisIdx: 5, axis: "Saber hacer y ejecución técnica", baseVal: 1.6, pct: 20, adjVal: 0.0, quote: "Ejecutó con éxito la calibración técnica del prototipo de filtro de agua, ajustando el espesor del material para corregir el flujo." },
+            { axisIdx: 6, axis: "Resiliencia y autogestión", baseVal: -0.4, pct: -5, adjVal: 0.0, quote: "Experimentó un tropiezo emocional significativo en el descanso (frustración severa, gritos, aventar la mochila y negarse a hablar con su equipo), aunque mostró capacidad de recuperación al disculparse y reintegrarse. Sin embargo, el desborde inicial refleja una pérdida temporal de autorregulación." },
+            { axisIdx: 7, axis: "Reflexión metacognitiva", baseVal: 0.8, pct: 10, adjVal: 0.0, quote: "Su disculpa por iniciativa propia revela una conciencia incipiente del impacto de sus acciones en los demás y disposición para reflexionar sobre su conducta, incluso sin verbalizar explícitamente el aprendizaje." }
           ]
         },
         compromised: {
-          triage: "<strong>Registro sociofisiológico:</strong><br>Sueño / descanso: > 7 horas (óptimo)<br>Alimentación / nutrición: Completa (adecuada)<br>Bienestar integral: Malestar agudo (cólico, dolor, molestia o fatiga severa por emergencia/ayuda intensiva en casa)",
-          statusText: "🟡 Semáforo AMARILLO — Atención Pedagógica: Priorizar el descanso y la recuperación somática antes de exigir mayor carga cognitiva o física. El malestar agudo por emergencia en casa puede afectar la tolerancia a la frustración y la precisión técnica.",
-          statusColor: "#e3b341",
+          triage: "<strong>Registro sociofisiológico:</strong><br>Sueño / descanso: &gt; 7 horas (óptimo)<br>Alimentación / nutrición: Completa (adecuada)<br>Bienestar integral: Malestar agudo (cólico, dolor, molestia o fatiga severa por emergencia/ayuda intensiva en casa)",
+          statusText: "🔴 Semáforo ROJO — Alerta de Educabilidad (Protección Activa): Priorizar el cuidado somático y la contención emocional. Reconocer que el episodio de frustración y aislamiento responde probablemente a desregulación por dolor agudo y agotamiento, no a sabotaje académico. Validar su resiliencia al retomar el trabajo y disculparse pese a su condición física.",
+          statusColor: "#f87171",
           deltas: [
-            { axisIdx: 0, axis: "Indagación e investigación", baseVal: 1.6, adjVal: 0.0, quote: "evidencia de resolución de fallos en la prueba de filtración y ajuste de materiales tras un primer error ⚡ [Amplificado por resiliencia sociofisiológica]" },
-            { axisIdx: 1, axis: "Pensamiento crítico y analítico", baseVal: 1.2, adjVal: 0.0, quote: "el ajuste de materiales tras un fallo indica capacidad de análisis de variables y detección de errores en el sistema ⚡ [Amplificado por resiliencia sociofisiológica]" },
-            { axisIdx: 2, axis: "Razonamiento ético", baseVal: 1.6, adjVal: 0.0, quote: "liderazgo del equipo y escucha activa a sus compañeras para resolver un conflicto, mostrando compromiso con la armonía grupal ⚡ [Amplificado por resiliencia sociofisiológica]" },
-            { axisIdx: 3, axis: "Agencia intercultural", baseVal: 0.8, adjVal: 0.0, quote: "escucha activa y resolución de conflicto en equipo demostrando apertura al diálogo ⚡ [Amplificado por resiliencia sociofisiológica]" },
-            { axisIdx: 4, axis: "Liderazgo colaborativo", baseVal: 1.9, adjVal: 0.0, quote: "lideró la construcción del prototipo y resolvió un conflicto en su equipo mediante escucha activa ⚡ [Amplificado por resiliencia sociofisiológica]" },
-            { axisIdx: 5, axis: "Saber hacer y ejecución técnica", baseVal: 1.6, adjVal: 0.0, quote: "ejecución de construcción de prototipo, ajuste de materiales y depuración de errores tras fallo inicial ⚡ [Amplificado por resiliencia sociofisiológica]" },
-            { axisIdx: 6, axis: "Resiliencia y autogestión", baseVal: 2.6, adjVal: 0.0, quote: "superación de fallo inicial en la prueba de filtración y liderazgo en equipo bajo condiciones de malestar agudo ⚡ [Amplificado por resiliencia sociofisiológica]" },
-            { axisIdx: 7, axis: "Reflexión metacognitiva", baseVal: 1.2, adjVal: 0.0, quote: "conciencia del proceso y capacidad de autorregulación ante el error ⚡ [Amplificado por resiliencia sociofisiológica]" }
+            { axisIdx: 0, axis: "Indagación e investigación", baseVal: 1.9, pct: 25, adjVal: 0.0, quote: "María identificó una falla técnica (el flujo muy lento), planteó una hipótesis sobre su causa (la densidad de la arena) y ajustó empíricamente la variable (redujo la capa a la mitad) para resolver el problema con autonomía." },
+            { axisIdx: 1, axis: "Pensamiento crítico y analítico", baseVal: 1.6, pct: 20, adjVal: 0.0, quote: "Desacopló el síntoma (flujo lento) de su causa raíz (densidad de la arena) y aplicó síntesis lógica para modificar los parámetros del prototipo." },
+            { axisIdx: 2, axis: "Razonamiento ético", baseVal: 2.0, pct: 26, adjVal: 0.0, quote: "A pesar del dolor físico agudo y la tensión emocional, tomó la iniciativa de disculparse espontáneamente con sus compañeras y docente, demostrando compromiso moral y reparación voluntaria del vínculo. ⚡ [Amplificado desde +1.6 dB (+20%) · 🔴]" },
+            { axisIdx: 3, axis: "Agencia intercultural", baseVal: 1.6, pct: 20, adjVal: 0.0, quote: "Medió la desconexión entre compañeras (distracción con los teléfonos) y coordinó el trabajo grupal sin imposición, promoviendo una comunicación inclusiva y un enfoque colectivo." },
+            { axisIdx: 4, axis: "Liderazgo colaborativo", baseVal: 1.6, pct: 20, adjVal: 0.0, quote: "Asumió el liderazgo repartiendo las tareas para la presentación de mañana y reconvocando al equipo distraído, demostrando coordinación dialógica y sosteniendo el esfuerzo colectivo." },
+            { axisIdx: 5, axis: "Saber hacer y ejecución técnica", baseVal: 1.9, pct: 25, adjVal: 0.0, quote: "Llevó a cabo la construcción del prototipo, calibró la capa de arena y logró un filtro de agua funcional, demostrando dominio técnico tangible." },
+            { axisIdx: 6, axis: "Resiliencia y autogestión", baseVal: 2.0, pct: 26, adjVal: 0.0, quote: "Pese a la fatiga severa, el malestar agudo y el episodio de frustración al ser elegida al final en el fútbol, logró recuperarse, volver al trabajo y disculparse por iniciativa propia, superando un desgaste biológico y emocional considerable. ⚡ [Amplificado desde +1.6 dB (+20%) · 🔴]" },
+            { axisIdx: 7, axis: "Reflexión metacognitiva", baseVal: 1.6, pct: 20, adjVal: 0.0, quote: "Su capacidad para autoevaluar la falla técnica, leer la dinámica del grupo y reparar voluntariamente sus relaciones a pesar del malestar físico refleja un profundo autoconocimiento y autocrítica genuina." }
           ]
         }
       }
@@ -2964,68 +3068,77 @@
 
     const SHOW_MOBILE_GALLERY = false;
     let galleryDevice = "desktop";
-    let galleryStep = "01";
+    let galleryIndex = 0;
 
     const GALLERY_COPY = {
       en: {
-        heading: "On-device captures",
-        subtitle: "Real screens of PRISMA™ running 100% offline on computer and in native mobile testing. Switch device or step below, and click any capture to zoom in.",
-        subtitleDesktopOnly: "Real screens of PRISMA™ running 100% offline on computer. Switch step below, and click any capture to zoom in.",
+        heading: "On-device captures · Capture · ℝ⁸ Analysis · Official Report · Growth Map",
+        subtitle: "Swipe or use the arrows to browse PRISMA™ running 100% offline (notice Wi-Fi off and localhost). Click any capture to zoom 2x.",
         devDesktop: "Computer (Desktop)",
         devMobile: "Mobile & Tablet (Preview)",
-        stepsDesktop: {
-          "01": "1. Data capture & narrative note",
-          "02": "2. ℝ⁸ projection",
-          "03": "3. Official Report"
-        },
-        stepsMobile: {
-          "01": "1. Observation & educability",
-          "02": "2. On-device 4B ℝ⁸ preview",
-          "03": "3. ℝ⁸ mirror & reports"
-        },
-        captionsDesktop: {
-          "01": "Student profile, non-punitive educability check (acute somatic strain), narrative observation, and manual educator sliders — 100% offline.",
-          "02": "RED educability safeguard active: zero regression penalty, selective resilience amplification across ethical, self-management, and metacognitive axes.",
-          "03": "One-click synthesis aligned to official curricular frameworks (IB MYP/PYP/DP, SEP/NEM, CCH, Cambridge, or Custom) with clean Word (.docx) export."
-        },
-        captionsMobile: {
-          "01": "Native iOS preview running PRISMA-Core · Qwen3.5-4B locally on Metal GPU: educability record and narrative classroom observation — 100% offline.",
-          "02": "Live on-device 4B projection: RED educability safeguard active, selective resilience amplification, and traceable evidence quotes before saving.",
-          "03": "Consolidated ℝ⁸ mirror with decibel deltas, 1:1 bidirectional JSON sync with desktop, and editable Official Report export (.pdf / .txt)."
-        },
+        slidesDesktop: [
+          {
+            slug: "01-capture",
+            title: "1. Capture & educability",
+            caption: "Student profile, non-punitive educability check (acute somatic strain), narrative observation, and manual educator sliders — 100% offline."
+          },
+          {
+            slug: "02-analysis",
+            title: "2. ℝ⁸ Analysis",
+            caption: "RED educability protection active: zero regression penalty, selective resilience amplification across ethical and self-management axes, and live manual calibration."
+          },
+          {
+            slug: "03-report",
+            title: "3. Official Report",
+            caption: "One-click synthesis aligned to official curricular frameworks (IB MYP/PYP/DP, SEP/NEM, CCH, Cambridge, or Custom) with clean Word (.docx) export."
+          },
+          {
+            slug: "04-map",
+            title: "4. Full ℝ⁸ Growth Map",
+            caption: "Expanded eight-dimensional logarithmic vector map (Weber-Fechner decibel scale) visualizing multidimensional student growth with full clarity."
+          }
+        ],
         mobileNote: `Native iOS &amp; Android app (PRISMA-Core · Qwen3.5-4B on-device) in final testing. <a href="start.html#mobile">See PRISMA™ Mobile details →</a>`,
-        missingPreview: "Preview image not found in local folder:"
+        offlineMsg: "No internet connection — reconnect to load this capture.",
+        unavailableMsg: "Preview temporarily unavailable. Refresh to try again."
       },
       es: {
-        heading: "Capturas en el dispositivo",
-        subtitle: "Pantallas reales de PRISMA™ operando 100 % sin conexión en computadora y en pruebas nativas móviles. Cambia de dispositivo o paso abajo y haz clic en cualquier captura para ampliarla.",
-        subtitleDesktopOnly: "Pantallas reales de PRISMA™ operando 100 % sin conexión en computadora. Cambia de paso abajo y haz clic en cualquier captura para ampliarla.",
+        heading: "Capturas en el dispositivo · Captura · Análisis en ℝ⁸ · Reporte oficial · Mapa de crecimiento",
+        subtitle: "Desliza o usa las flechas para recorrer PRISMA™ operando 100 % sin conexión (nota el Wi-Fi apagado y localhost). Haz clic en cualquier captura para ampliarla 2x.",
         devDesktop: "Computadora",
         devMobile: "Celular y tableta (Vista previa)",
-        stepsDesktop: {
-          "01": "1. Captura de datos y nota narrativa",
-          "02": "2. Proyección en ℝ⁸",
-          "03": "3. Reporte oficial"
-        },
-        stepsMobile: {
-          "01": "1. Observación y educabilidad",
-          "02": "2. Análisis local 4B en ℝ⁸",
-          "03": "3. Espejo ℝ⁸ y reportes"
-        },
-        captionsDesktop: {
-          "01": "Ficha del estudiante, registro de educabilidad no punitivo (malestar agudo), nota narrativa y calibración manual docente — 100 % sin conexión.",
-          "02": "Semáforo ROJO activo: cero penalización por desborde somático y amplificación selectiva por resiliencia en ética, autogestión y metacognición.",
-          "03": "Síntesis oficial alineada a marcos curriculares (SEP/NEM, IB, CCH, Cambridge o Personalizado) lista para copiar o descargar en Word (.docx)."
-        },
-        captionsMobile: {
-          "01": "Vista previa nativa en iOS corriendo PRISMA-Core · Qwen3.5-4B en local (GPU Metal): registro de educabilidad y observación narrativa — 100 % sin conexión.",
-          "02": "Previsualización local con 4B: Semáforo ROJO activo, amplificación selectiva por resiliencia y citas textuales trazables antes de guardar.",
-          "03": "Espejo ℝ⁸ consolidado con deltas en decibeles, compatibilidad JSON 1:1 con computadora y exportación de Reportes Oficiales editables (.pdf / .txt)."
-        },
+        slidesDesktop: [
+          {
+            slug: "01-capture",
+            title: "1. Captura y educabilidad",
+            caption: "Ficha del estudiante, registro de educabilidad no punitivo (malestar agudo), nota narrativa y calibración manual docente — 100 % sin conexión."
+          },
+          {
+            slug: "02-analysis",
+            title: "2. Análisis en ℝ⁸",
+            caption: "Semáforo ROJO con protección activa: cero penalización por desgaste somático, amplificación selectiva en ética, autogestión y metacognición, y calibración manual en vivo."
+          },
+          {
+            slug: "03-report",
+            title: "3. Reporte oficial",
+            caption: "Síntesis oficial alineada a marcos curriculares (SEP/NEM, IB, CCH, Cambridge o Personalizado) lista para copiar o descargar en Word (.docx)."
+          },
+          {
+            slug: "04-map",
+            title: "4. Mapa de crecimiento en ℝ⁸",
+            caption: "Vista ampliada del espejo metacognitivo en ℝ⁸ (escala logarítmica en decibeles Weber-Fechner) mostrando el crecimiento multidimensional con claridad total."
+          }
+        ],
         mobileNote: `App nativa para iOS y Android (PRISMA-Core · Qwen3.5-4B en el dispositivo) en calibración final. <a href="start.html#mobile">Ver detalles de PRISMA™ Mobile →</a>`,
-        missingPreview: "Imagen de vista previa no encontrada en la carpeta local:"
+        offlineMsg: "Sin conexión a internet — reconéctate para cargar esta captura.",
+        unavailableMsg: "Vista previa temporalmente no disponible. Recarga para intentar de nuevo."
       }
     };
+
+    function getActiveGallerySlides() {
+      const loc = currentLocale === "es" ? "es" : "en";
+      return GALLERY_COPY[loc].slidesDesktop;
+    }
 
     function applyImgWithFallback(imgEl, candidates, onAllFailed) {
       if (!imgEl || !candidates.length) return;
@@ -3037,30 +3150,57 @@
           imgEl.src = candidates[idx];
         } else {
           imgEl.onerror = null;
-          if (typeof onAllFailed === "function") onAllFailed(candidates[0]);
+          if (typeof onAllFailed === "function") onAllFailed();
         }
       };
       imgEl.onload = function() {
         imgEl.onerror = null;
         imgEl.style.display = "block";
-        const missEl = document.getElementById("galleryMissingNote");
+        const missEl = imgEl.parentElement ? imgEl.parentElement.querySelector(".gallery-missing-note") : null;
         if (missEl) missEl.style.display = "none";
       };
       imgEl.src = candidates[0];
     }
 
     function setGalleryDevice(dev) {
-      const nextDev = (dev === "mobile") ? "mobile" : "desktop";
-      if (nextDev !== galleryDevice) {
-        galleryDevice = nextDev;
-        galleryStep = "01";
-      }
+      galleryDevice = (dev === "mobile" && SHOW_MOBILE_GALLERY) ? "mobile" : "desktop";
+      galleryIndex = 0;
       updateThemeScreenshots();
     }
 
-    function setGalleryStep(step) {
-      galleryStep = (step === "02" || step === "03") ? step : "01";
-      updateThemeScreenshots();
+    function syncGalleryIndicators() {
+      const slides = getActiveGallerySlides();
+      if (galleryIndex < 0) galleryIndex = 0;
+      if (galleryIndex >= slides.length) galleryIndex = slides.length - 1;
+      const cur = slides[galleryIndex];
+      const capEl = document.getElementById("galleryCaption");
+      if (capEl && cur) {
+        capEl.innerHTML = `<span class="gallery-slide-tag">${cur.title}:</span> ${cur.caption}`;
+      }
+      document.querySelectorAll("#galleryDots .gallery-dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === galleryIndex);
+        dot.setAttribute("aria-selected", i === galleryIndex ? "true" : "false");
+      });
+      const prevBtn = document.getElementById("galPrevBtn");
+      const nextBtn = document.getElementById("galNextBtn");
+      if (prevBtn) prevBtn.disabled = (galleryIndex <= 0);
+      if (nextBtn) nextBtn.disabled = (galleryIndex >= slides.length - 1);
+    }
+
+    function goToGallerySlide(idx, smooth = true) {
+      const slides = getActiveGallerySlides();
+      const target = Math.max(0, Math.min(slides.length - 1, idx));
+      galleryIndex = target;
+      const track = document.getElementById("galleryCarouselTrack");
+      if (track) {
+        const w = track.clientWidth || 1;
+        track.scrollTo({ left: target * w, behavior: smooth ? "smooth" : "auto" });
+      }
+      syncGalleryIndicators();
+    }
+
+    function stepGalleryCarousel(delta) {
+      goToGallerySlide(galleryIndex + delta, true);
     }
 
     function updateThemeScreenshots() {
@@ -3069,79 +3209,101 @@
       const loc = currentLocale === "es" ? "es" : "en";
       const otherLoc = loc === "es" ? "en" : "es";
       const g = GALLERY_COPY[loc];
+      const slides = getActiveGallerySlides();
 
-      if (!SHOW_MOBILE_GALLERY) galleryDevice = "desktop";
-      const devGroup = document.getElementById("galDevGroup");
-      if (devGroup) devGroup.style.display = SHOW_MOBILE_GALLERY ? "" : "none";
+      const devToolbar = document.getElementById("galDevToolbar");
+      if (devToolbar) devToolbar.style.display = SHOW_MOBILE_GALLERY ? "flex" : "none";
 
       const headEl = document.getElementById("galleryHeading");
       if (headEl) headEl.innerHTML = `${hIcon('camera')}<span>${g.heading}</span>`;
       const subEl = document.getElementById("gallerySubtitle");
-      if (subEl) subEl.textContent = SHOW_MOBILE_GALLERY ? g.subtitle : g.subtitleDesktopOnly;
-      const btnDesk = document.getElementById("galDevDesktop");
-      const btnMob = document.getElementById("galDevMobile");
-      if (btnDesk) {
-        btnDesk.textContent = g.devDesktop;
-        btnDesk.classList.toggle("active", galleryDevice === "desktop");
-      }
-      if (btnMob) {
-        btnMob.textContent = g.devMobile;
-        btnMob.classList.toggle("active", galleryDevice === "mobile");
-      }
-
-      const stepMap = (galleryDevice === "mobile") ? g.stepsMobile : g.stepsDesktop;
-      ["01", "02", "03"].forEach(s => {
-        const b = document.getElementById("galStep" + s);
-        if (!b) return;
-        b.style.display = "";
-        b.textContent = stepMap[s];
-        b.classList.toggle("active", galleryStep === s);
-      });
+      if (subEl) subEl.textContent = g.subtitle;
 
       const stage = document.getElementById("galleryStage");
       if (stage) stage.classList.toggle("is-mobile", galleryDevice === "mobile");
 
-      const capEl = document.getElementById("galleryCaption");
-      if (capEl) {
-        capEl.textContent = (galleryDevice === "mobile")
-          ? g.captionsMobile[galleryStep]
-          : g.captionsDesktop[galleryStep];
-      }
-
       const noteEl = document.getElementById("galleryMobileNote");
       if (noteEl) noteEl.innerHTML = g.mobileNote;
 
-      const missEl = document.getElementById("galleryMissingNote");
-      if (missEl) missEl.style.display = "none";
+      const track = document.getElementById("galleryCarouselTrack");
+      const dotsEl = document.getElementById("galleryDots");
+      if (!track || !dotsEl) return;
 
-      const img = document.getElementById("galleryPreviewImg");
-      if (img) {
-        const showMissing = function(expectedFile) {
+      track.innerHTML = "";
+      dotsEl.innerHTML = "";
+
+      slides.forEach((s, i) => {
+        const slideDiv = document.createElement("div");
+        slideDiv.className = "gallery-slide";
+        const card = document.createElement("div");
+        card.className = "preview-card";
+        const img = document.createElement("img");
+        img.alt = `PRISMA™ — ${s.title}`;
+        img.loading = (i === 0) ? "eager" : "lazy";
+        img.decoding = "async";
+        img.dataset.slideIdx = String(i);
+        img.addEventListener("click", () => openGalleryLightbox(img, `${s.title}: ${s.caption}`));
+        const miss = document.createElement("div");
+        miss.className = "gallery-missing-note";
+        card.appendChild(img);
+        card.appendChild(miss);
+        slideDiv.appendChild(card);
+        track.appendChild(slideDiv);
+
+        applyImgWithFallback(img, [
+          `img/desktop-${s.slug}-${loc}-${theme}.png`,
+          `img/desktop-${s.slug}-${loc}-${otherTheme}.png`,
+          `img/desktop-${s.slug}-${otherLoc}-${theme}.png`
+        ], () => {
           img.style.display = "none";
-          if (missEl) {
-            missEl.innerHTML = `${g.missingPreview}<br><code>${expectedFile}</code>`;
-            missEl.style.display = "block";
-          }
-        };
+          miss.textContent = (navigator.onLine === false) ? g.offlineMsg : g.unavailableMsg;
+          miss.style.display = "block";
+        });
 
-        if (galleryDevice === "desktop") {
-          applyImgWithFallback(img, [
-            `img/screenshot${galleryStep}-${loc}-${theme}.png`,
-            `img/screenshot${galleryStep}-${loc}-${otherTheme}.png`,
-            `img/screenshot${galleryStep}-${otherLoc}-${theme}.png`,
-            "img/screenshot.png"
-          ], showMissing);
-        } else {
-          applyImgWithFallback(img, [
-            `img/mobile${galleryStep}-${loc}-${theme}.png`,
-            `img/mobile${galleryStep}-${loc}-${otherTheme}.png`,
-            `img/mobile${galleryStep}-${otherLoc}-${theme}.png`,
-            `img/mobile${galleryStep}-es-light.jpg`,
-            `img/mobile${galleryStep}-es-light.png`
-          ], showMissing);
-        }
-      }
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "gallery-dot" + (i === galleryIndex ? " active" : "");
+        dot.setAttribute("aria-label", s.title);
+        dot.onclick = () => goToGallerySlide(i, true);
+        dotsEl.appendChild(dot);
+      });
+
+      requestAnimationFrame(() => {
+        const w = track.clientWidth || 0;
+        if (w > 0) track.scrollLeft = galleryIndex * w;
+        syncGalleryIndicators();
+      });
     }
+
+    (function bindGalleryCarouselEvents() {
+      const track = document.getElementById("galleryCarouselTrack");
+      if (track) {
+        let scrollRaf = null;
+        track.addEventListener("scroll", () => {
+          if (scrollRaf) return;
+          scrollRaf = requestAnimationFrame(() => {
+            scrollRaf = null;
+            const w = track.clientWidth;
+            if (w > 0) {
+              const idx = Math.round(track.scrollLeft / w);
+              if (idx !== galleryIndex) {
+                galleryIndex = idx;
+                syncGalleryIndicators();
+              }
+            }
+          });
+        }, { passive: true });
+        track.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") { e.preventDefault(); stepGalleryCarousel(1); }
+          else if (e.key === "ArrowLeft") { e.preventDefault(); stepGalleryCarousel(-1); }
+        });
+      }
+      window.addEventListener("online", () => { updateThemeScreenshots(); });
+      window.addEventListener("resize", () => {
+        const t = document.getElementById("galleryCarouselTrack");
+        if (t && t.clientWidth > 0) t.scrollLeft = galleryIndex * t.clientWidth;
+      });
+    })();
 
     if (window.matchMedia) {
       window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", function(e) {
@@ -3179,9 +3341,9 @@
     }
 
     // === GLIFOS CALIGRÁFICOS REALES Y LOS 7 IDIOMAS DEL SUEÑO ===
-    const SVG_TENGWAR_ELVISH = `<img src="tengwar-elvish.png" class="tengwar-img" alt="Pedo mellon a minno" aria-hidden="true">`;
+    const SVG_TENGWAR_ELVISH = `<img src="img/tengwar-elvish.png" class="tengwar-img" alt="Pedo mellon a minno" aria-hidden="true">`;
 
-    const SVG_TENGWAR_MORDOR = `<img src="tengwar-mordor.png" class="tengwar-img tengwar-mordor" alt="Ash nazg gimbatul" aria-hidden="true">`;
+    const SVG_TENGWAR_MORDOR = `<img src="img/tengwar-mordor.png" class="tengwar-img tengwar-mordor" alt="Ash nazg gimbatul" aria-hidden="true">`;
 
     const SVG_GOLDEN_SPIRAL = `<svg viewBox="0 0 36 23" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <rect x="1.5" y="1.5" width="33" height="20" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.15" opacity="0.55"/>
@@ -3192,7 +3354,7 @@
             fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/>
     </svg>`;
 
-    const SVG_NAMARIE_GLYPH = `<img src="tengwar-namarie.png" class="tengwar-img" alt="Namárië" aria-hidden="true">`;    
+    const SVG_NAMARIE_GLYPH = `<img src="img/tengwar-namarie.png" class="tengwar-img" alt="Namárië" aria-hidden="true">`;    
 
     const DREAM_LANGUAGES = [
       {
@@ -3358,8 +3520,8 @@
       document.getElementById("rosettaModalTitleText").textContent = data.codexBtnLabel;
       const riddleEl = document.getElementById("rosettaStickyRiddle");
       if (riddleEl) riddleEl.textContent = data.codexRiddle;
-      const optLabel = (loc === "en") ? "Optimal" : "Óptimo";
-      const compLabel = (loc === "en") ? "Compromised" : "Comprometido";
+      const optLabel = (loc === "en") ? "Optimal (standard)" : "Óptima (estándar)";
+      const compLabel = (loc === "en") ? "Acute strain (protection active)" : "Malestar agudo (protección activa)";
       document.getElementById("btn-state-opt").textContent = optLabel;
       document.getElementById("btn-state-comp").textContent = compLabel;
       const sOptBtn = document.getElementById("btn-sticky-opt");
@@ -3413,56 +3575,50 @@
       }
     }
 
+    const SANDBOX_HERO_COLORS = [
+      "#9333EA", "#7C3AED", "#4F46E5", "#2563EB",
+      "#0284C7", "#0891B2", "#0D9488", "#16A34A",
+      "#65A30D", "#CA8A04", "#D97706", "#EA580C",
+      "#DC2626", "#E11D48", "#C026D3", "#A855F7"
+    ];
+
     function drawRadar(activeDeltas) {
       const svg = document.getElementById("radarSvg");
       if (!svg) return;
-      const cx = 230, cy = 152, r = 92;
+      const cx = 230, cy = 152, r = 96;
       const axesCount = 8;
       const names = AXIS_NAMES[currentLocale];
 
-      // Auto-range: arranca en ±3.0 dB (zoom-in) y se expande a ±6.0 dB si algún eje supera ±3.0 dB
-      let maxAbsDb = 0;
+      let maxVal = 0;
       if (activeDeltas) {
         activeDeltas.forEach(d => {
-          const val = Math.abs((d.baseVal || 0) + (d.adjVal || 0));
-          if (val > maxAbsDb) maxAbsDb = val;
+          const val = (d.baseVal || 0) + (d.adjVal || 0);
+          if (val > maxVal) maxVal = val;
         });
       }
-      const maxRange = maxAbsDb > 3.0 ? 6.0 : 3.0;
-      const stepDb = 1.5;
+      const maxDb = maxVal > 6.0 ? 12.0 : 6.0;
+      const minDb = -6.0;
+      const spanDb = maxDb - minDb;
+      const dbToRadius = (db) => Math.max(0.02, Math.min(1.0, (db - minDb) / spanDb)) * r;
 
       let out = "";
+      out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(148,163,184,0.06)" stroke="none"/>`;
 
-      // Etiqueta discreta de rango activo en la esquina superior izquierda
-      const scalePrefix = (currentLocale === "es") ? "Escala" : "Scale";
-      out += `<text x="14" y="18" fill="var(--text-dim)" font-size="8.5" font-family="monospace">${scalePrefix}: ±${maxRange.toFixed(1)} dB</text>`;
+      // Órbitas circulares cada 2 dB, destacando 0 dB (1x) y +6 dB (2x)
+      for (let db = -4; db <= maxDb + 0.01; db += 2) {
+        const rr = dbToRadius(db);
+        const isZero = Math.abs(db) < 0.01;
+        const isMajor = (Math.abs(db - 6) < 0.01 || Math.abs(db - 12) < 0.01);
+        const stroke = isZero ? "rgba(148,163,184,0.85)" : (isMajor ? "rgba(148,163,184,0.62)" : "var(--radar-grid)");
+        const sw = isZero ? 1.7 : (isMajor ? 1.4 : 0.8);
+        out += `<circle cx="${cx}" cy="${cy}" r="${rr.toFixed(1)}" fill="none" stroke="${stroke}" stroke-width="${sw}"/>`;
 
-      // Octágonos concéntricos cada 1.5 dB
-      for (let db = -maxRange + stepDb; db <= maxRange + 0.001; db += stepDb) {
-        const factor = (db + maxRange) / (2 * maxRange);
-        const isBaseline = Math.abs(db) < 0.01;
-        const isOuter = Math.abs(db - maxRange) < 0.01;
-        let pts = [];
-        for (let i = 0; i < axesCount; i++) {
-          const angle = (Math.PI * 2 / axesCount) * i - Math.PI / 2;
-          pts.push(`${cx + Math.cos(angle) * r * factor},${cy + Math.sin(angle) * r * factor}`);
-        }
-        if (isBaseline) {
-          out += `<polygon points="${pts.join(" ")}" fill="none" stroke="#4f46e5" stroke-width="1.9"/>`;
-        } else if (isOuter) {
-          out += `<polygon points="${pts.join(" ")}" fill="none" stroke="var(--radar-grid)" stroke-width="1.3"/>`;
-        } else {
-          out += `<polygon points="${pts.join(" ")}" fill="none" stroke="var(--radar-grid)" stroke-width="0.95" stroke-dasharray="3,3"/>`;
-        }
-
-        // Marcas discretas de escala en dB sobre el eje superior derecho (45°)
-        if (db >= -0.01) {
-          const diagAngle = -Math.PI / 4;
-          const tx = cx + Math.cos(diagAngle) * r * factor + 3;
-          const ty = cy + Math.sin(diagAngle) * r * factor - 2;
-          const labelTxt = isBaseline ? "0.0" : `+${db.toFixed(1)}`;
-          const labelColor = isBaseline ? "#6366f1" : "var(--text-dim)";
-          out += `<text x="${tx}" y="${ty}" fill="${labelColor}" font-size="7" font-family="monospace">${labelTxt}</text>`;
+        if (isZero || isMajor) {
+          const lblAngle = -Math.PI / 8; // 22.5 deg arriba de la horizontal derecha
+          const tx = cx + Math.cos(lblAngle) * rr + 2;
+          const ty = cy + Math.sin(lblAngle) * rr - 3;
+          const txt = isZero ? "0 dB (1x)" : (db === 6 ? "+6 dB (2x)" : "+12 dB (4x)");
+          out += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="var(--text-dim)" font-size="6.8" font-family="monospace">${txt}</text>`;
         }
       }
 
@@ -3471,28 +3627,41 @@
         const angle = (Math.PI * 2 / axesCount) * i - Math.PI / 2;
         const x2 = cx + Math.cos(angle) * r;
         const y2 = cy + Math.sin(angle) * r;
-        out += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="var(--radar-grid)" stroke-width="1"/>`;
-        const lx = cx + Math.cos(angle) * (r + 18);
+        out += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--radar-grid)" stroke-width="0.9"/>`;
+        const lx = cx + Math.cos(angle) * (r + 17);
         const ly = cy + Math.sin(angle) * (r + 12);
         let anchor = "middle";
         if (Math.cos(angle) > 0.3) anchor = "start";
         else if (Math.cos(angle) < -0.3) anchor = "end";
-        out += `<text x="${lx}" y="${ly}" fill="var(--text-muted)" font-size="9" text-anchor="${anchor}" alignment-baseline="middle" font-family="-apple-system, sans-serif">${names[i]}</text>`;
+        out += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="var(--text-muted)" font-size="8.8" text-anchor="${anchor}" alignment-baseline="middle" font-family="-apple-system, sans-serif">${names[i]}</text>`;
       }
 
-      // Polígono de proyección activa
+      // Polígono espectral arcoíris (idéntico al PRISMA™ real)
       if (activeDeltas) {
-        let activePts = [];
+        const pts = [];
         for (let i = 0; i < axesCount; i++) {
           const angle = (Math.PI * 2 / axesCount) * i - Math.PI / 2;
           const totalDb = (activeDeltas[i].baseVal || 0) + (activeDeltas[i].adjVal || 0);
-          const normRadius = Math.max(0.04, Math.min(1.0, (totalDb + maxRange) / (2 * maxRange)));
-          activePts.push(`${cx + Math.cos(angle) * r * normRadius},${cy + Math.sin(angle) * r * normRadius}`);
+          const rr = dbToRadius(totalDb);
+          pts.push({ x: cx + Math.cos(angle) * rr, y: cy + Math.sin(angle) * rr, val: totalDb });
         }
-        out += `<polygon points="${activePts.join(" ")}" fill="rgba(168, 85, 247, 0.22)" stroke="#a855f7" stroke-width="2.2" stroke-dasharray="4,3"/>`;
-        activePts.forEach(pt => {
-          const [px, py] = pt.split(",");
-          out += `<circle cx="${px}" cy="${py}" r="3.5" fill="#a855f7"/>`;
+        const polyStr = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+        out += `<polygon points="${polyStr}" fill="rgba(99, 102, 241, 0.16)" stroke="none"/>`;
+
+        for (let i = 0; i < axesCount; i++) {
+          const p1 = pts[i];
+          const p2 = pts[(i + 1) % axesCount];
+          const mx = (p1.x + p2.x) / 2;
+          const my = (p1.y + p2.y) / 2;
+          const c1 = SANDBOX_HERO_COLORS[(i * 2) % SANDBOX_HERO_COLORS.length];
+          const c2 = SANDBOX_HERO_COLORS[(i * 2 + 1) % SANDBOX_HERO_COLORS.length];
+          out += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="${c1}" stroke-width="2.6" stroke-linecap="round"/>`;
+          out += `<line x1="${mx.toFixed(1)}" y1="${my.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${c2}" stroke-width="2.6" stroke-linecap="round"/>`;
+        }
+
+        pts.forEach(p => {
+          const dotColor = p.val > 0.01 ? "#16A34A" : (p.val < -0.01 ? "#EF4444" : "#3B82F6");
+          out += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.6" fill="${dotColor}"/>`;
         });
       }
       svg.innerHTML = out;
@@ -3557,7 +3726,12 @@
           ? `<span class="delta-adj-note">(${formatSignedDb(d.baseVal)} PRISMA ${d.adjVal >= 0 ? "+" : ""}${d.adjVal.toFixed(1)})</span>`
           : "";
         const tr = document.createElement("tr");
-        tr.innerHTML = `<td><span class="axis-cell-name">${d.axis}</span><span class="delta-val">${formatSignedDb(total)}</span>${adjNote}</td><td style="color:var(--text-muted)"><em>“${d.quote}”</em></td>`;
+        const valCls = total < -0.01 ? "delta-val is-neg" : (Math.abs(total) <= 0.01 ? "delta-val is-zero" : "delta-val");
+        const pctNum = (Math.abs(d.adjVal) <= 0.01 && typeof d.pct === "number")
+          ? d.pct
+          : Math.round((Math.pow(10, total / 20) - 1) * 100);
+        const pctLabel = pctNum === 0 ? "0%" : `${pctNum > 0 ? "+" : ""}${pctNum}%`;
+        tr.innerHTML = `<td><span class="axis-cell-name">${d.axis}</span><span class="${valCls}">${formatSignedDb(total)} (${pctLabel})</span>${adjNote}</td><td style="color:var(--text-muted)"><em>“${d.quote}”</em></td>`;
         tbody.appendChild(tr);
       });
     }
@@ -4115,8 +4289,8 @@
 
     let lbDragging = false, lbDragged = false, lbStartX = 0, lbStartY = 0, lbScrollL = 0, lbScrollT = 0;
 
-    function openGalleryLightbox() {
-      const srcImg = document.getElementById("galleryPreviewImg");
+    function openGalleryLightbox(clickedImg, slideCaption) {
+      const srcImg = clickedImg || document.querySelector("#galleryCarouselTrack img");
       const lb = document.getElementById("imgLightboxModal");
       const lbImg = document.getElementById("lightboxImg");
       const lbCap = document.getElementById("lightboxCaption");
@@ -4125,7 +4299,7 @@
       lbImg.src = srcImg.src;
       lbImg.alt = srcImg.alt || "PRISMA capture";
       const capEl = document.getElementById("galleryCaption");
-      if (lbCap) lbCap.textContent = capEl ? capEl.textContent : "";
+      if (lbCap) lbCap.textContent = slideCaption || (capEl ? capEl.textContent : "");
       lbStage.classList.remove("is-zoomed", "is-dragging");
       lbStage.scrollLeft = 0;
       lbStage.scrollTop = 0;
